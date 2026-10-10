@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 /**
@@ -12,6 +13,9 @@ export type SetupStatus = "missing-keys" | "no-database" | "outdated" | "no-admi
 
 /** Where the first-run setup stands: keys present, tables created and current, first admin made. */
 export async function getSetupStatus(): Promise<SetupStatus> {
+  // Always checked per request: the build machine may not have the server key,
+  // and its answer must not be baked into the sign-in and set-up pages.
+  await connection();
   const admin = supabaseAdmin();
   if (!admin) return "missing-keys";
   const { count, error } = await admin.from("profiles").select("id", { count: "exact", head: true }).eq("role", "admin");
