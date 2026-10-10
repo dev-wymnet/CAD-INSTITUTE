@@ -8,7 +8,7 @@ export const site = {
   areas: ["Telecommunications", "Smart Infrastructure", "IoT", "Robotics", "Emerging Technologies"],
   description:
     "CAD Institute of Technology is a practical technology and skills institution offering training in telecommunications, smart infrastructure, IoT and robotics, professional bootcamps, and the CAD Digital Hub & Tech Boutique.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   // Fallbacks only: the live contact details and social links are edited in
   // the dashboard (Settings) and read with getSiteSettings().
   contact: {
