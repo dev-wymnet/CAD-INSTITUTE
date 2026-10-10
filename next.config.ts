@@ -42,6 +42,12 @@ const nextConfig: NextConfig = {
     ];
   },
   partialPrefetching: true,
+  experimental: {
+    // Store the resumable page state uncompressed. On Cloudflare Workers the zlib
+    // decompression Next uses for it fails ("Failed to parse postponed state"),
+    // which left some signed-in dashboard pages stuck on "Loading…" after a refresh.
+    disableResumeDataCacheCompression: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
