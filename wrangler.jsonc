@@ -20,14 +20,11 @@
 			// Cached pages and data
 			"binding": "NEXT_INC_CACHE_KV",
 			"id": "e8461abc9d4741ee8e2c278f04e44899"
-		}
-	],
-	"d1_databases": [
+		},
 		{
 			// When the dashboard refreshed content
-			"binding": "NEXT_TAG_CACHE_D1",
-			"database_name": "cad-institute-tags",
-			"database_id": "06414d51-b056-4a6c-b0bc-e85a5f021154"
+			"binding": "NEXT_TAG_CACHE_KV",
+			"id": "296f2e696f13409f9a59d69cc9d230ee"
 		}
 	],
 	"images": {

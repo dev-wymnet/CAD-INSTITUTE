@@ -56,7 +56,7 @@ Until the database is set up, the public site shows the built-in content in `src
 
 ## Hosting (Cloudflare)
 
-The site runs on Cloudflare Workers through OpenNext (`open-next.config.ts`, `wrangler.jsonc`). Pushes to `main` are built on Linux by GitHub Actions (`.github/workflows/cloudflare.yml`); the run keeps the built bundle, and deploys it when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set as repository secrets. Build values come from the repository secrets `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and the variable `NEXT_PUBLIC_SITE_URL`; the server-only `SUPABASE_SECRET_KEY` is a Worker secret (`wrangler secret put SUPABASE_SECRET_KEY`). Cached pages live in Workers KV and content refreshes are recorded in D1, so dashboard edits go live without a redeploy. The Cloudflare bundle can't be built on plain Windows.
+The site runs on Cloudflare Workers through OpenNext (`open-next.config.ts`, `wrangler.jsonc`). Pushes to `main` are built on Linux by GitHub Actions (`.github/workflows/cloudflare.yml`); the run keeps the built bundle, and deploys it when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set as repository secrets. Build values come from the repository secrets `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and the variable `NEXT_PUBLIC_SITE_URL`; the server-only `SUPABASE_SECRET_KEY` is a Worker secret (`wrangler secret put SUPABASE_SECRET_KEY`). Cached pages and content-refresh records live in Workers KV, so dashboard edits go live without a redeploy (within about a minute). The Cloudflare bundle can't be built on plain Windows.
 
 ## Going live checklist
 
