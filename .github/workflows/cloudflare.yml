@@ -34,7 +34,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Type-check and lint
-        run: pnpm exec tsc --noEmit && pnpm exec eslint src
+        run: pnpm exec next typegen && pnpm exec tsc --noEmit && pnpm exec eslint src
       - name: Build for Cloudflare
         run: pnpm exec opennextjs-cloudflare build
       - name: Deploy to Cloudflare
