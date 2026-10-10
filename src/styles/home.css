@@ -74,6 +74,7 @@
   }
   .hero__inner {
     position: relative;
+    z-index: 1;
   }
   .hero__top {
     display: flex;
@@ -99,6 +100,10 @@
     align-items: center;
     gap: var(--g-xs);
     margin-top: var(--g-l);
+  }
+  /* readable over the moving circuit board behind them */
+  .hero__buttons .btn-ghost {
+    background: rgb(22 30 31 / 0.9);
   }
   .hero__hub {
     display: inline-flex;
@@ -126,6 +131,8 @@
     gap: var(--g-s);
   }
   .hero__row--loop {
+    position: relative;
+    z-index: 1;
     display: none;
   }
   .hc {
@@ -315,6 +322,16 @@
     }
     .hero__details {
       max-width: 260px;
+    }
+    /* small phones: the three buttons stack at one width */
+    .hero__buttons {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      max-width: 320px;
+    }
+    .hero__buttons .btn-ghost {
+      justify-content: center;
     }
   }
 

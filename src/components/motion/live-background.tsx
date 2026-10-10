@@ -40,11 +40,6 @@ const effects = {
     props: { dotSize: 4, gap: 28, baseColor: "#26383d", activeColor: accent, proximity: 140, shockRadius: 220, shockStrength: 4, resistance: 750, returnDuration: 1.5 },
     webgl: false,
   },
-  scan: {
-    load: dynamic(() => import("@/components/reactbits/GridScan"), { ssr: false }),
-    props: { sensitivity: 0.55, lineThickness: 1, linesColor: "#1f3a40", gridScale: 0.1, scanColor: accent, scanOpacity: 0.4, enablePost: true, bloomIntensity: 0.6, chromaticAberration: 0.002, noiseIntensity: 0.01, maxFps: 60, renderScale: 0.75 },
-    webgl: true,
-  },
   aurora: {
     load: dynamic(() => import("@/components/reactbits/SoftAurora"), { ssr: false }),
     props: { color1: accent, color2: violet, brightness: 0.75, speed: 0.5, scale: 1.6, enableMouseInteraction: true, mouseInfluence: 0.2, maxFps: 30, renderScale: 0.5 },

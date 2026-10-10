@@ -8,7 +8,7 @@ import { Odometer } from "@/components/ui/odometer";
 import { Marquee } from "@/components/ui/marquee";
 import { ArrowIcon } from "@/components/ui/icons";
 import { Backdrop } from "@/components/sections/backdrop";
-import { LiveBackground } from "@/components/motion/live-background";
+import { CircuitSignals } from "@/components/motion/circuit-signals";
 import { Eyebrow } from "@/components/sections/inner-hero";
 import { inView, reveal } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
@@ -19,7 +19,7 @@ export function Hero({ stats }: { stats: HeroStats }) {
   return (
     <section className="hero">
       <Backdrop variant="home" />
-      <LiveBackground variant="scan" className="hero__live" />
+      <CircuitSignals className="hero__circuit" />
 
       <div className="container-site hero__inner">
         <div className="hero__top">
