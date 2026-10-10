@@ -1,0 +1,536 @@
+@layer components {
+  /* ----------------------------------------------------------------
+     Layout
+  ----------------------------------------------------------------- */
+  .container-site {
+    width: 100%;
+    max-width: 1390px;
+    margin-inline: auto;
+    padding-inline: 15px;
+  }
+  .section {
+    padding-block: var(--g-6xl);
+  }
+
+  /* An h1 that wears the h2 scale (the reference's hero title is h2-sized) */
+  .h2-size {
+    font-size: var(--h2);
+    line-height: var(--lh-s);
+    font-weight: 600;
+    letter-spacing: var(--ls-2xl);
+  }
+
+  .h3-size {
+    font-size: var(--h3);
+    line-height: var(--lh-s);
+    font-weight: 500;
+    letter-spacing: var(--ls-l);
+  }
+
+  /* ----------------------------------------------------------------
+     Primary button: label slides up, a 14rem circle rises behind it.
+     IX2 "Primary Button - Hover In/Out": 500ms easeIn both ways.
+  ----------------------------------------------------------------- */
+  .btn {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--c-white);
+    font-size: var(--p-l);
+    line-height: var(--lh-l);
+    font-weight: 600;
+    vertical-align: top;
+  }
+  .btn__wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--r-s);
+    background: var(--c-dark-field);
+    padding: 10px 18px;
+  }
+  .btn__text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    transition: transform 0.5s var(--ease-in);
+  }
+  .btn__text--2 {
+    position: absolute;
+    transform: translateY(200%);
+  }
+  .btn__bg {
+    position: absolute;
+    width: 14rem;
+    height: 14rem;
+    border-radius: var(--r-pill);
+    background: var(--c-violet);
+    transform: translateY(100%);
+    transition: transform 0.5s var(--ease-in);
+  }
+  .btn:hover .btn__text:not(.btn__text--2),
+  .btn:focus-visible .btn__text:not(.btn__text--2) {
+    transform: translateY(-200%);
+  }
+  .btn:hover .btn__text--2,
+  .btn:focus-visible .btn__text--2,
+  .btn:hover .btn__bg,
+  .btn:focus-visible .btn__bg {
+    transform: translateY(0);
+  }
+  .btn__icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
+  .btn--accent {
+    color: var(--c-dark);
+  }
+  .btn--accent .btn__wrap {
+    border: 1px solid var(--c-accent);
+    background: var(--c-accent);
+    padding-block: 12px;
+  }
+  .btn--accent .btn__bg {
+    border: 1px solid var(--c-accent);
+    background: var(--c-white);
+  }
+  .btn--light {
+    color: var(--c-dark);
+  }
+  .btn--light .btn__wrap {
+    background: var(--c-light-field);
+  }
+  .btn--light .btn__bg {
+    background: var(--c-accent);
+  }
+  .btn--block {
+    display: block;
+    width: 100%;
+  }
+
+  /* Translucent button with a violet wipe (Scalient "Watch Demo") */
+  .btn-ghost {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    border-radius: var(--r-s);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--c-white);
+    padding: 14px 18px;
+    font-size: var(--p-l);
+    line-height: var(--lh-l);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-ghost::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: 0;
+    background: var(--c-violet);
+    transition: width 0.4s ease;
+  }
+  .btn-ghost:hover::before,
+  .btn-ghost:focus-visible::before {
+    width: 100%;
+  }
+  .btn-ghost svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
+
+  /* Full-width card button whose fill rises from the bottom (pricing) */
+  .btn-fill {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--r-s);
+    background: var(--c-white);
+    color: var(--c-dark);
+    padding-block: 12px;
+    font-size: var(--p-l);
+    line-height: var(--lh-l);
+    font-weight: 600;
+  }
+  .btn-fill > span,
+  .btn-fill > svg {
+    position: relative;
+    z-index: 1;
+  }
+  .btn-fill > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .btn-fill::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 0;
+    background: var(--c-accent);
+    transition: height 0.4s ease;
+  }
+  .btn-fill:hover::before,
+  .btn-fill:focus-visible::before {
+    height: 100%;
+  }
+  .btn-fill--accent {
+    background: var(--c-accent);
+  }
+  .btn-fill--accent::before {
+    background: var(--c-white);
+  }
+
+  /* "View Project" text link with an underline that slides out and back */
+  .link-line {
+    display: inline-flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-size: var(--p-l);
+    line-height: 1;
+    font-weight: 600;
+  }
+  .link-line__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .link-line__row svg {
+    width: 23px;
+    height: 23px;
+    margin-block: -4px;
+  }
+  .link-line__line {
+    width: 77%;
+    height: 1px;
+    margin-top: 1px;
+    background: currentColor;
+  }
+  .link-line:hover .link-line__line {
+    animation: line-swap 0.6s linear;
+  }
+  @keyframes line-swap {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(130%); }
+    50.01% { transform: translateX(-130%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* ----------------------------------------------------------------
+     Small labels: plain text only, no pill shapes
+  ----------------------------------------------------------------- */
+  /* Line above a hero title: accent tag | text → */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--c-white);
+    font-size: var(--p-m);
+    line-height: var(--lh-l);
+    font-weight: 600;
+  }
+  .eyebrow__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--c-accent);
+  }
+  .eyebrow__tag::after {
+    content: "";
+    width: 1px;
+    height: 14px;
+    background: rgb(255 255 255 / 0.28);
+  }
+  .eyebrow svg {
+    width: 24px;
+    height: 24px;
+    margin-left: -6px;
+    transition: transform 0.3s ease;
+  }
+  .eyebrow:hover svg {
+    transform: translateX(3px);
+  }
+  /* Label above a section title */
+  .kicker {
+    display: inline-block;
+    color: var(--c-dark-gray);
+    font-size: var(--p-m);
+    line-height: var(--lh-l);
+    font-weight: 600;
+  }
+  .kicker--accent {
+    color: var(--c-accent);
+  }
+  a.kicker:hover {
+    color: var(--c-dark);
+  }
+  /* Short items in a wrapping row, each with a small square marker */
+  .mark-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+  .mark-list > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .mark-list > li::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--c-accent);
+  }
+  .dot-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--c-light-gray);
+    font-weight: 500;
+  }
+  .dot-title::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: var(--c-accent);
+  }
+
+  /* ----------------------------------------------------------------
+     Section heading layouts
+  ----------------------------------------------------------------- */
+  .head-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--g-l);
+  }
+  .head-split__title {
+    max-width: 620px;
+  }
+  .head-split__title--narrow {
+    max-width: 530px;
+  }
+  .head-split__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--g-s);
+    width: 100%;
+    max-width: 262px;
+  }
+  .head-split__aside p {
+    font-size: var(--p-l);
+    line-height: var(--lh-l);
+  }
+  .head-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  @media (max-width: 991px) {
+    .head-split--stack-md {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .head-split--stack-md .head-split__aside {
+      align-items: center;
+      max-width: 350px;
+    }
+  }
+  @media (max-width: 767px) {
+    .head-split {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--g-l);
+      text-align: center;
+    }
+    .head-split__title,
+    .head-split__title--narrow {
+      max-width: 400px;
+    }
+    .head-split__aside {
+      align-items: center;
+      max-width: 300px;
+    }
+  }
+
+  /* Check-mark list used on cards */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-s);
+    margin-top: 18px;
+  }
+  .check-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--c-light-gray);
+    font-size: var(--p-m);
+    line-height: var(--lh-l);
+  }
+  .check-list svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
+
+  /* ----------------------------------------------------------------
+     Character roll for nav and footer links (IX3: 0.24s, 0.03s stagger;
+     reverses on leave)
+  ----------------------------------------------------------------- */
+  .roll {
+    display: inline-block;
+    overflow: hidden;
+    height: 1lh;
+    vertical-align: top;
+  }
+  .roll-line {
+    display: block;
+    white-space: pre;
+  }
+  .roll-char {
+    display: inline-block;
+    transition: transform 0.24s ease-out;
+    transition-delay: calc((var(--n) - var(--i)) * 30ms);
+  }
+  .roll-host:hover .roll-char,
+  .roll-host:focus-visible .roll-char {
+    transform: translateY(-100%);
+    transition-delay: calc(var(--i) * 30ms);
+  }
+
+  /* ----------------------------------------------------------------
+     Odometer counter: columns spin 2.5s (easeInOutCirc), 0.3s apart
+  ----------------------------------------------------------------- */
+  .odo {
+    --cell: 1.1em;
+    display: inline-flex;
+    overflow: hidden;
+    height: var(--cell);
+    line-height: var(--cell);
+  }
+  .odo-col {
+    display: flex;
+    flex-direction: column;
+    transition: transform 2.5s var(--ease-in-out-circ);
+    transition-delay: calc(var(--i) * 0.3s);
+  }
+  .odo-col > span {
+    display: block;
+    height: var(--cell);
+    padding-right: 2px;
+  }
+  .odo[data-inview] .odo-col {
+    transform: translateY(calc(var(--steps) * var(--cell) * -1));
+  }
+
+  /* ----------------------------------------------------------------
+     Endless marquee
+  ----------------------------------------------------------------- */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+  }
+  .marquee-track {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-width: 100%;
+    animation: marquee var(--marquee-duration, 30s) linear infinite;
+  }
+  .marquee[data-reverse] .marquee-track {
+    animation-direction: reverse;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Photos show in full colour (the earlier greyscale treatment was dropped).
+     The class stays as a hook for any future site-wide photo styling. */
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    border-radius: 8px;
+    background: var(--c-accent);
+    color: var(--c-dark);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveal (IX2 "slideInBottom": 100px, 1s, outQuart; "growIn":
+   scale .75). Hidden only when JS runs, so content never disappears.
+------------------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(100px);
+  transition:
+    opacity 1s var(--ease-out-quart),
+    transform 1s var(--ease-out-quart);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="grow"] {
+  transform: scale(0.75);
+}
+.js [data-reveal="left"] {
+  transform: translateX(-100px);
+}
+.js [data-reveal="fade"] {
+  transform: none;
+}
+.js [data-reveal][data-inview] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-char-reveal] {
+    color: var(--cr-from);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation-duration: 0s;
+  }
+  .odo-col,
+  .roll-char,
+  .btn__text,
+  .btn__bg {
+    transition-duration: 0s;
+  }
+}

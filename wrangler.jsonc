@@ -1,0 +1,41 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cad-institute",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference used by the cache (must match "name" above)
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "cad-institute"
+		}
+	],
+	"r2_buckets": [
+		{
+			// Cached pages and data (create once: wrangler r2 bucket create cad-institute-cache)
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "cad-institute-cache"
+		}
+	],
+	"d1_databases": [
+		{
+			// When the dashboard refreshed content (create once: wrangler d1 create cad-institute-tags,
+			// then paste the database_id it prints here)
+			"binding": "NEXT_TAG_CACHE_D1",
+			"database_name": "cad-institute-tags",
+			"database_id": "REPLACE_WITH_D1_DATABASE_ID"
+		}
+	],
+	"images": {
+		// Image resizing for next/image
+		"binding": "IMAGES"
+	},
+	// Run the site close to the Supabase database rather than close to each visitor
+	"placement": { "mode": "smart" },
+	"observability": { "enabled": true }
+}

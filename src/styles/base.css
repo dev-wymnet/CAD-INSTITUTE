@@ -1,0 +1,71 @@
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* keep #anchor targets clear of the floating navbar */
+    scroll-padding-top: 110px;
+  }
+  body {
+    /* decorative glows and tilted ribbons never cause sideways scrolling on
+       phones; clip (unlike hidden) keeps sticky elements working */
+    overflow-x: clip;
+    background: var(--c-white);
+    color: var(--c-dark);
+    font-family: var(--font-inter), Arial, sans-serif;
+    /* Inter's display optical size everywhere, like Inter Display */
+    font-variation-settings: "opsz" 32;
+    font-size: var(--p-m);
+    line-height: var(--lh-l);
+    font-weight: 400;
+  }
+  h1 {
+    font-size: var(--h1);
+    line-height: var(--lh-s);
+    font-weight: 600;
+    letter-spacing: var(--ls-3xl);
+  }
+  h2 {
+    font-size: var(--h2);
+    line-height: var(--lh-s);
+    font-weight: 600;
+    letter-spacing: var(--ls-2xl);
+  }
+  h3 {
+    font-size: var(--h3);
+    line-height: var(--lh-s);
+    font-weight: 500;
+    letter-spacing: var(--ls-l);
+  }
+  h4 {
+    font-size: var(--h4);
+    line-height: var(--lh-m);
+    font-weight: 500;
+    letter-spacing: var(--ls-s);
+  }
+  h5 {
+    font-size: var(--h5);
+    line-height: var(--lh-m);
+    font-weight: 500;
+    letter-spacing: var(--ls-m);
+  }
+  h6 {
+    font-size: var(--h6);
+    line-height: var(--lh-l);
+    font-weight: 600;
+  }
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-dark);
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    font-variation-settings: inherit;
+  }
+}

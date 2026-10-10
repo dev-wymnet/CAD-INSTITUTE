@@ -1,0 +1,699 @@
+@layer components {
+  /* ----------------------------------------------------------------
+     Live (React Bits) backgrounds — see components/motion/live-background
+  ----------------------------------------------------------------- */
+  .live-bg {
+    position: absolute;
+    inset: 0;
+    /* own stacking context: some effects set z-index on their root */
+    z-index: 0;
+    isolation: isolate;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .live-bg > * {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    animation: live-bg-in 1.6s ease both;
+  }
+  @keyframes live-bg-in {
+    from {
+      opacity: 0;
+    }
+  }
+  /* homepage hero: the scan grid fills the hero and fades out at the bottom */
+  .hero__live {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+  /* in heroes: soften the edges so the glow and text stay clear */
+  .ihero__live {
+    /* tall heroes (e.g. with course cards) keep the effect behind the title */
+    bottom: auto;
+    height: min(100%, 900px);
+    -webkit-mask-image: radial-gradient(120% 95% at 50% 20%, black 45%, transparent 100%);
+    mask-image: radial-gradient(120% 95% at 50% 20%, black 45%, transparent 100%);
+  }
+  .ihero .ihero__inner {
+    z-index: 1;
+  }
+
+  /* ----------------------------------------------------------------
+     Dark band (inner pages) + spotlight card grid
+  ----------------------------------------------------------------- */
+  .dband {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-dark);
+    padding: var(--g-6xl) 0;
+    color: var(--c-white);
+  }
+  .dband__live {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  }
+  .dband__inner {
+    position: relative;
+    z-index: 1;
+  }
+  /* followed directly by another dark section */
+  .dband--flush {
+    padding-bottom: var(--g-xl);
+  }
+  .dband__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 780px;
+    margin: 0 auto var(--g-3xl);
+    text-align: center;
+  }
+  .dband__title {
+    color: var(--c-white);
+  }
+  .dband__text {
+    max-width: 560px;
+    color: var(--c-light-gray);
+    font-size: var(--p-l);
+    line-height: var(--lh-l);
+  }
+
+  .sgrid {
+    display: grid;
+    gap: 16px;
+  }
+  .sgrid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sgrid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sgrid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sgrid__cell {
+    display: flex;
+  }
+  .sgrid__card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sgrid__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 10px;
+    border-radius: var(--r-m);
+    background: rgb(61 220 255 / 0.1);
+    color: var(--c-accent);
+  }
+  .sgrid__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .sgrid__title {
+    color: var(--c-white);
+    font-size: var(--h6);
+    line-height: var(--lh-l);
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+  .sgrid__text {
+    color: var(--c-light-gray);
+    font-size: var(--p-m);
+    line-height: var(--lh-l);
+  }
+  @media (max-width: 991px) {
+    .sgrid--3,
+    .sgrid--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .sgrid--2,
+    .sgrid--3,
+    .sgrid--4 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Chroma grid (Tech Boutique)
+  ----------------------------------------------------------------- */
+  .chroma {
+    --x: 50%;
+    --y: 50%;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .chroma__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--r-xl);
+    background: linear-gradient(165deg, color-mix(in oklab, var(--card-color) 24%, var(--c-dark-field)), var(--c-dark-field) 55%);
+    transition: border-color 0.3s ease;
+  }
+  .chroma__card:hover,
+  .chroma__card:focus-within {
+    border-color: color-mix(in oklab, var(--card-color) 70%, transparent);
+  }
+  .chroma__spot {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgb(255 255 255 / 0.16), transparent 65%);
+    transition: opacity 0.5s ease;
+  }
+  .chroma__card:hover .chroma__spot {
+    opacity: 1;
+  }
+  .chroma__img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    margin: 10px 10px 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .chroma__img img {
+    object-fit: cover;
+  }
+  .chroma__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px 20px;
+    color: var(--c-white);
+  }
+  .chroma__title {
+    font-size: var(--h6);
+    line-height: var(--lh-l);
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+  .chroma__sub {
+    color: var(--c-light-gray);
+    font-size: var(--p-s);
+  }
+  .chroma__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: var(--p-s);
+  }
+  .chroma__meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    padding-bottom: 6px;
+  }
+  .chroma__meta dt {
+    color: var(--c-light-gray);
+  }
+  .chroma__meta dd {
+    font-weight: 500;
+    text-align: right;
+  }
+  .chroma__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    border-radius: var(--r-s);
+    background: var(--c-white);
+    padding: 12px 18px;
+    color: var(--c-dark);
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  .chroma__btn:hover {
+    background: #25d366;
+  }
+  .chroma__btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  .chroma__mask,
+  .chroma__fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgb(0 0 0 / 0.001);
+    /* dims (never greys) the cards away from the pointer; photos keep their colour */
+    -webkit-backdrop-filter: brightness(0.78);
+    backdrop-filter: brightness(0.78);
+  }
+  .chroma__mask {
+    z-index: 3;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 0%, transparent 15%, rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.22) 45%, rgb(0 0 0 / 0.35) 60%, rgb(0 0 0 / 0.5) 75%, rgb(0 0 0 / 0.68) 88%, #000 100%);
+    mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 0%, transparent 15%, rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.22) 45%, rgb(0 0 0 / 0.35) 60%, rgb(0 0 0 / 0.5) 75%, rgb(0 0 0 / 0.68) 88%, #000 100%);
+  }
+  .chroma__fade {
+    z-index: 4;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 15%, rgb(0 0 0 / 0.9) 30%, rgb(0 0 0 / 0.78) 45%, rgb(0 0 0 / 0.65) 60%, rgb(0 0 0 / 0.5) 75%, rgb(0 0 0 / 0.32) 88%, transparent 100%);
+    mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 15%, rgb(0 0 0 / 0.9) 30%, rgb(0 0 0 / 0.78) 45%, rgb(0 0 0 / 0.65) 60%, rgb(0 0 0 / 0.5) 75%, rgb(0 0 0 / 0.32) 88%, transparent 100%);
+  }
+  /* on white pages dimming would grey the white gaps: cards keep full colour
+     and only the per-card spotlight and border react to the pointer */
+  .chroma--light .chroma__mask,
+  .chroma--light .chroma__fade {
+    display: none;
+  }
+  @media (max-width: 991px) {
+    .chroma {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  /* phones: a swipeable row (the next card peeks in) instead of a long stack;
+     the pointer-following dimming needs a mouse, so it is off */
+  @media (max-width: 640px) {
+    .chroma {
+      grid-template-columns: none;
+      grid-auto-columns: 80%;
+      grid-auto-flow: column;
+      gap: 12px;
+      margin-inline: -15px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 0 15px 4px;
+      scroll-padding-inline: 15px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .chroma::-webkit-scrollbar {
+      display: none;
+    }
+    .chroma__card {
+      scroll-snap-align: start;
+    }
+    .chroma__mask,
+    .chroma__fade {
+      display: none;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Flowing rows (FlowingMenu) on dark bands
+  ----------------------------------------------------------------- */
+  .flow {
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .flow__row {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .flow__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 34px 6px;
+    color: var(--c-white);
+  }
+  .flow__title {
+    font-size: var(--h4);
+    line-height: var(--lh-m);
+    font-weight: 500;
+    letter-spacing: var(--ls-s);
+  }
+  .flow__meta {
+    margin-left: auto;
+    color: var(--c-light-gray);
+    text-align: right;
+  }
+  .flow__arrow {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    color: var(--c-accent);
+  }
+  .flow__marquee {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--c-accent);
+    transform: translateY(101%);
+  }
+  .flow__inner {
+    display: flex;
+    width: max-content;
+    height: 100%;
+  }
+  .flow__part {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .flow__mtext {
+    padding: 0 1.2vw;
+    color: var(--c-dark);
+    font-size: var(--h4);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .flow__img {
+    width: 180px;
+    height: 64%;
+    margin: 0 1.5vw;
+    border-radius: 12px;
+    background-position: center;
+    background-size: cover;
+  }
+  @media (max-width: 767px) {
+    .flow__link {
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 24px 0;
+    }
+    .flow__title {
+      font-size: var(--h5);
+    }
+    .flow__meta {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+      text-align: left;
+    }
+    .flow__arrow {
+      margin-left: auto;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Magic bento (Digital Hub services)
+  ----------------------------------------------------------------- */
+  .bento {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .bento__card {
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-intensity: 0;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 220px;
+    overflow: hidden;
+    border: 1px solid #1f2a2b;
+    border-radius: var(--r-xl);
+    background: var(--c-dark-field);
+    padding: 24px;
+    color: var(--c-white);
+    transition: box-shadow 0.3s ease;
+  }
+  .bento__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 6px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(var(--glow-radius) circle at var(--glow-x) var(--glow-y), rgba(var(--glow-color), calc(var(--glow-intensity) * 0.8)) 0%, rgba(var(--glow-color), calc(var(--glow-intensity) * 0.4)) 30%, transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .bento__card:hover {
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.35), 0 0 30px rgba(var(--glow-color), 0.18);
+  }
+  .bento__card--image {
+    min-height: 300px;
+  }
+  .bento__photo {
+    z-index: -2;
+    object-fit: cover;
+  }
+  .bento__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(8 13 13 / 0.94) 12%, rgb(8 13 13 / 0.4) 60%, rgb(8 13 13 / 0.2));
+  }
+  .bento__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .bento__label {
+    color: var(--c-light-gray);
+    font-weight: 500;
+  }
+  .bento__card--image .bento__label {
+    color: var(--c-white);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+  }
+  .bento__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-m);
+    background: rgb(61 220 255 / 0.1);
+    color: var(--c-accent);
+  }
+  .bento__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .bento__title {
+    color: var(--c-white);
+    font-size: var(--h6);
+    line-height: var(--lh-l);
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+  .bento__card--image .bento__title {
+    font-size: var(--h4);
+    line-height: var(--lh-m);
+  }
+  .bento__text {
+    margin-top: 6px;
+    color: var(--c-light-gray);
+    line-height: var(--lh-l);
+  }
+  .bento__spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(var(--glow-color), 0.15) 0%, rgba(var(--glow-color), 0.08) 15%, rgba(var(--glow-color), 0.04) 25%, rgba(var(--glow-color), 0.02) 40%, rgba(var(--glow-color), 0.01) 65%, transparent 70%);
+    mix-blend-mode: screen;
+  }
+  .bento__particle {
+    position: absolute;
+    z-index: 3;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(var(--glow-color), 1);
+    box-shadow: 0 0 6px rgba(var(--glow-color), 0.6);
+  }
+  .bento__ripple {
+    position: absolute;
+    z-index: 3;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(var(--glow-color), 0.4) 0%, rgba(var(--glow-color), 0.2) 30%, transparent 70%);
+  }
+  @media (min-width: 600px) {
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .bento {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .bento__card:nth-of-type(3) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .bento__card:nth-of-type(4) {
+      grid-column: 1 / span 2;
+      grid-row: 2 / span 2;
+    }
+    .bento__card:nth-of-type(6) {
+      grid-column: 4;
+      grid-row: 3;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     Photo gallery (CircularGallery) + rotating heading word
+  ----------------------------------------------------------------- */
+  .pgallery {
+    position: relative;
+    height: 560px;
+  }
+  .pgallery__static {
+    display: flex;
+    gap: 16px;
+    height: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+  .pgallery__static figure {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+    width: min(420px, 80vw);
+    scroll-snap-align: start;
+  }
+  .pgallery__img {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+  }
+  .pgallery__img img {
+    object-fit: cover;
+  }
+  .pgallery__static figcaption {
+    font-weight: 600;
+  }
+  @media (max-width: 767px) {
+    .pgallery {
+      height: 400px;
+    }
+  }
+
+  /* bootcamp price card wrapped in BorderGlow, kept sticky */
+  .price-sticky {
+    position: sticky;
+    top: 120px;
+    flex: none;
+    align-self: flex-start;
+    width: 100%;
+    max-width: 420px;
+  }
+  .price-sticky .price-card {
+    position: static;
+    max-width: none;
+  }
+  @media (max-width: 991px) {
+    /* the card sits at the page edge here: keep its hover glow inside */
+    .price-sticky {
+      overflow: hidden;
+      border-radius: 20px;
+    }
+  }
+  @media (max-width: 767px) {
+    /* stacked layouts: full-width card */
+    .price-sticky {
+      position: static;
+      max-width: none;
+    }
+  }
+
+  /* programme banner (ScrollExpand): a dark stage so the title reads around the frame */
+  .xbanner {
+    background: var(--c-dark);
+  }
+  /* the banner title is the page's h1; it takes the banner's type */
+  .xbanner__title {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-wrap: balance;
+  }
+  .xbanner__text {
+    max-width: 760px;
+    color: var(--c-white);
+    font-size: var(--h5);
+    line-height: var(--lh-m);
+    font-weight: 500;
+    letter-spacing: var(--ls-m);
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
+  }
+
+  .rword {
+    display: inline-flex;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    color: var(--c-accent);
+    vertical-align: bottom;
+  }
+  .rword__split {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+}
+
+@layer components {
+  /* Digital Hub price list (edited in the dashboard: Digital Hub services) */
+  .svc-prices {
+    max-width: 980px;
+    margin: var(--g-3xl) auto 0;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: var(--r-xl);
+    background: var(--c-dark-field);
+    padding: var(--g-m) var(--g-l);
+  }
+  .svc-prices__title {
+    margin-bottom: 8px;
+    color: var(--c-accent);
+    font-weight: 600;
+  }
+  .svc-prices__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--g-xl);
+  }
+  .svc-prices__list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    padding: 12px 0;
+    color: var(--c-white);
+  }
+  .svc-prices__price {
+    flex: none;
+    color: var(--c-light-gray);
+    text-align: right;
+  }
+  @media (max-width: 767px) {
+    .svc-prices__list {
+      grid-template-columns: 1fr;
+    }
+  }
+}

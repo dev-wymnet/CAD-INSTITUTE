@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/ui.css";
+@import "../styles/layout.css";
+@import "../styles/home.css";
+@import "../styles/inner.css";
+@import "../styles/effects.css";
+@import "../styles/programme.css";
+@import "../styles/content.css";
+@import "../styles/dashboard.css";
+
+/* Tailwind colour utilities (bg-ink, text-accent…) read the same tokens,
+   so src/styles/tokens.css stays the single place to change the palette. */
+@theme inline {
+  --color-ink: var(--c-dark);
+  --color-ink-2: var(--c-dark-field);
+  --color-paper: var(--c-white);
+  --color-paper-2: var(--c-light-field);
+  --color-slate: var(--c-dark-gray);
+  --color-mist: var(--c-light-gray);
+  --color-line: var(--c-border);
+  --color-accent: var(--c-accent);
+  --color-violet: var(--c-violet);
+  --color-signal: var(--c-signal);
+  --font-sans: var(--font-inter), Arial, sans-serif;
+}

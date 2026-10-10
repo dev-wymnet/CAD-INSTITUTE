@@ -1,0 +1,157 @@
+/* ------------------------------------------------------------------
+   Design tokens. The type/spacing/radius scale and the breakpoints
+   (991 / 767 / 479) follow the Scalient reference measurements.
+   Brand colour lives in --c-accent; change it here to re-brand.
+------------------------------------------------------------------- */
+:root {
+  --c-dark: #080d0d;
+  --c-dark-field: #111616;
+  --c-light-field: #f1f1f1;
+  --c-dark-gray: #6f7781;
+  --c-light-gray: #899698;
+  --c-border: #dedede;
+  --c-white: #ffffff;
+  --c-accent: #3ddcff;
+  --c-accent-soft: rgb(61 220 255 / 0.1);
+  --c-violet: #7970ff;
+  --c-signal: #ff5d2b;
+
+  --h1: 100px;
+  --h2: 76px;
+  --h3: 40px;
+  --h4: 34px;
+  --h5: 30px;
+  --h6: 24px;
+  --p-s: 14px;
+  --p-m: 16px;
+  --p-l: 18px;
+  --p-xl: 20px;
+
+  --lh-s: 110%;
+  --lh-m: 130%;
+  --lh-l: 140%;
+  --lh-xl: 150%;
+
+  --ls-3xl: -4px;
+  --ls-2xl: -3.8px;
+  --ls-xl: -3.04px;
+  --ls-l: -0.8px;
+  --ls-m: -0.6px;
+  --ls-s: -0.34px;
+
+  --g-xs: 16px;
+  --g-s: 20px;
+  --g-m: 24px;
+  --g-l: 30px;
+  --g-xl: 40px;
+  --g-2xl: 50px;
+  --g-3xl: 60px;
+  --g-4xl: 80px;
+  --g-5xl: 100px;
+  --g-6xl: 140px;
+  --g-7xl: 195px;
+
+  --r-s: 10px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+  --r-3xl: 40px;
+  --r-pill: 999px;
+
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --ease-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  --nav-width: 1260px;
+}
+
+@media (max-width: 991px) {
+  :root {
+    --h1: 64px;
+    --h2: 48px;
+    --h3: 36px;
+    --h4: 30px;
+    --h5: 26px;
+    --h6: 22px;
+    --ls-3xl: -2.5px;
+    --ls-2xl: -2px;
+    --ls-xl: -2px;
+    --ls-l: -0.6px;
+    --ls-m: -0.4px;
+    --ls-s: -0.2px;
+    --g-m: 20px;
+    --g-l: 25px;
+    --g-xl: 35px;
+    --g-2xl: 40px;
+    --g-3xl: 40px;
+    --g-4xl: 50px;
+    --g-5xl: 60px;
+    --g-6xl: 100px;
+    --g-7xl: 160px;
+    --r-2xl: 20px;
+    --r-3xl: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --h1: 42px;
+    --h2: 36px;
+    --h3: 32px;
+    --h4: 28px;
+    --h5: 25px;
+    --h6: 21px;
+    --p-l: 17px;
+    --p-xl: 18px;
+    --ls-3xl: -2px;
+    --ls-2xl: -1.5px;
+    --ls-xl: -1.5px;
+    --ls-l: -0.4px;
+    --ls-m: -0.2px;
+    --ls-s: -0.1px;
+    --g-l: 20px;
+    --g-xl: 30px;
+    --g-2xl: 30px;
+    --g-3xl: 35px;
+    --g-4xl: 40px;
+    --g-5xl: 50px;
+    --g-6xl: 80px;
+    --g-7xl: 140px;
+    --r-l: 15px;
+    --r-xl: 15px;
+    --r-2xl: 15px;
+    --r-3xl: 25px;
+  }
+}
+
+@media (max-width: 479px) {
+  :root {
+    --h1: 36px;
+    --h2: 32px;
+    --h3: 30px;
+    --h4: 26px;
+    --h5: 24px;
+    --h6: 20px;
+    --p-l: 16px;
+    --ls-3xl: -1.5px;
+    --ls-2xl: -1px;
+    --ls-xl: -1px;
+    --ls-l: -0.2px;
+    --ls-m: 0px;
+    --ls-s: 0px;
+    --g-xs: 15px;
+    --g-s: 15px;
+    --g-m: 15px;
+    --g-xl: 25px;
+    --g-3xl: 30px;
+    --g-6xl: 60px;
+    --g-7xl: 120px;
+    --r-m: 10px;
+    --r-l: 10px;
+    --r-xl: 10px;
+    --r-2xl: 10px;
+    --r-3xl: 20px;
+  }
+}
