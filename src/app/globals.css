@@ -8,6 +8,7 @@
 @import "../styles/effects.css";
 @import "../styles/programme.css";
 @import "../styles/content.css";
+@import "../styles/pathway.css";
 @import "../styles/dashboard.css";
 
 /* Tailwind colour utilities (bg-ink, text-accent…) read the same tokens,

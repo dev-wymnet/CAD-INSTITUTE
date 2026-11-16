@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crosshair, Gauge, PencilRuler, Presentation, Wrench } from "lucide-react";
 import { getBootcamps, getProductCategories, getProgramme, getProgrammes, getSiteSettings } from "@/lib/data";
-import { accreditationLabel, publicQualificationFocus } from "@/lib/accreditation";
+import { accreditationLabel, awardingFact, isQualification, publicQualificationFocus, qualificationLabel } from "@/lib/accreditation";
+import type { Programme } from "@/lib/types";
+import type { FaqItem } from "@/components/sections/faq";
 import { imagesForTrack } from "@/content/pages";
 import { whatsappLink } from "@/content/site";
 import { SplitHead } from "@/components/sections/blocks";
@@ -42,7 +44,7 @@ const iconProps = { "aria-hidden": true, strokeWidth: 1.6 } as const;
 const stages: Stage[] = [
   { title: "Problem", text: "Start with a real need: a task to automate, a fault to detect, a space to make smarter.", icon: <Crosshair {...iconProps} /> },
   { title: "Design", text: "Sketch the system, choose components and plan how they connect.", icon: <PencilRuler {...iconProps} /> },
-  { title: "Build", text: "Wire, assemble and program the system on the bench.", icon: <Wrench {...iconProps} /> },
+  { title: "Build", text: "Write the code, wire the hardware or configure the system, then put it together.", icon: <Wrench {...iconProps} /> },
   { title: "Test", text: "Measure, troubleshoot and improve until it works reliably.", icon: <Gauge {...iconProps} /> },
   { title: "Final Project", text: "Present the working build with photos, video and documentation.", icon: <Presentation {...iconProps} /> },
 ];
@@ -50,6 +52,28 @@ const stages: Stage[] = [
 /** "a", "a and b", "a, b and c" */
 function listSentence(items: string[]) {
   return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
+/**
+ * Go-live brief §10: entry requirements, duration, delivery format, fees,
+ * application steps and the awarding institution, answered only from details
+ * management has confirmed in the dashboard (empty ones are left out).
+ */
+function programmeFaqs(p: Programme): FaqItem[] {
+  const name = p.shortTitle;
+  const awarding = awardingFact(p);
+  const items: (FaqItem | null)[] = [
+    p.admissionRequirements ? { q: `What are the entry requirements for the ${name}?`, a: p.admissionRequirements } : null,
+    p.duration ? { q: `How long does the ${name} take?`, a: p.duration } : null,
+    p.deliveryFormat ? { q: `How is the ${name} delivered?`, a: p.deliveryFormat } : null,
+    p.fees ? { q: `How much does the ${name} cost?`, a: p.fees } : null,
+    awarding?.[0] === "Awarded by" ? { q: `Who awards the ${name}?`, a: `${awarding[1]}.` } : null,
+    {
+      q: `How do I apply for the ${name}?`,
+      a: "Complete the online application on this page, or request programme details first. Our admissions team will contact you by phone, WhatsApp or email, answer your questions and confirm the next intake and how to enrol.",
+    },
+  ];
+  return items.filter((f): f is FaqItem => f !== null);
 }
 
 export default async function ProgrammePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -70,16 +94,23 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
   const trackPhotos = imagesForTrack(p.bootcampTrack);
 
   // Only confirmed facts get a row; the rest are named once instead of a column of "to be confirmed".
+  const qualification = isQualification(p);
+  const awarding = awardingFact(p);
   const facts: [string, string | null | undefined][] = [
-    ["Status", label],
-    ["Qualification", focus],
+    ...(qualification ? ([["Qualification", qualificationLabel[p.qualificationType ?? "skills"]]] as [string, string][]) : []),
+    ...(awarding ? [awarding] : []),
+    [qualification ? "Accreditation" : "Status", label],
+    ...(qualification ? [] : ([["Qualification", focus]] as [string, string | null][])),
     ["Duration", p.duration],
+    ["Delivery format", p.deliveryFormat],
+    ["Fees", p.fees],
     ["Entry requirements", p.admissionRequirements],
     ["Assessment", p.assessment],
     ["Certification", p.certification],
   ];
   const known = facts.filter((f): f is [string, string] => Boolean(f[1]));
-  const pending = facts.filter(([k, v]) => !v && k !== "Status" && k !== "Qualification").map(([k]) => k.toLowerCase());
+  const optional = new Set(["Status", "Qualification", "Accreditation"]);
+  const pending = facts.filter(([k, v]) => !v && !optional.has(k)).map(([k]) => k.toLowerCase());
 
   return (
     <>
@@ -129,14 +160,14 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
       <TopicList
         kicker="What You'll Learn"
         title={`${p.topics.length} Practical Topics`}
-        text="Each topic is taught on real equipment and comes together in a finished, tested project."
+        text="Each topic pairs clear teaching with hands-on practice and comes together in a finished, tested project."
         image={p.secondImage ?? p.image}
         topics={p.topics}
       />
 
       <section className="pstages">
         <div className="container-site">
-          <SplitHead title="Project-Led, Start to Finish" text={p.approach ?? "Every topic is taught on real equipment and finishes with a tested, working project."} />
+          <SplitHead title="Project-Led, Start to Finish" text={p.approach ?? "Every topic is taught through practice and finishes with a tested, working project."} />
           <StageTimeline stages={stages} />
         </div>
       </section>
@@ -155,18 +186,18 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
               enrol.
             </p>
             <div {...reveal(220)}>
-              <ButtonLink href="/contact?topic=nsq_programme" variant="light">
-                Ask a Question
+              <ButtonLink href={`/contact?programme=${p.slug}#message`} variant="light">
+                Request Programme Details
               </ButtonLink>
             </div>
           </div>
 
           <div className="price-sticky papply__card" {...reveal(120)}>
             <BorderGlow
-              backgroundColor="#111616"
+              backgroundColor="#12233f"
               borderRadius={20}
-              glowColor="190 100 62"
-              colors={["#3ddcff", "#7970ff", "#3ddcff"]}
+              glowColor="172 66 50"
+              colors={["#2dd4bf", "#4f8cff", "#2dd4bf"]}
               glowRadius={36}
               edgeSensitivity={26}
             >
@@ -253,16 +284,21 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
         <div className="container-site">
           <SplitHead
             title="Explore More Programmes"
-            text="Three practical programme areas, one hands-on way of learning."
+            text="Qualifications and practical programmes, one hands-on way of learning."
             action={{ href: "/programmes", label: "All Programmes" }}
           />
           <ProgrammeCards
             cards={all
               .filter((o) => o.slug !== p.slug)
+              // the ND and its certificates first on their pages, other skills areas on theirs
+              .sort((a, b) => Number(isQualification(b) === qualification) - Number(isQualification(a) === qualification))
+              .slice(0, 2)
               .map((o) => ({
                 href: `/programmes/${o.slug}`,
                 image: o.image,
-                tag: accreditationLabel(o) ?? `${o.topics.length} practical topics`,
+                tag: isQualification(o)
+                  ? qualificationLabel[o.qualificationType ?? "skills"]
+                  : (accreditationLabel(o) ?? `${o.topics.length} practical topics`),
                 title: o.title,
                 text: o.summary,
               }))}
@@ -270,7 +306,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <FaqSection topic="programmes" />
+      <FaqSection topic="programmes" first={programmeFaqs(p)} />
       <CtaRibbons />
     </>
   );

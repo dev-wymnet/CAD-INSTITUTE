@@ -140,6 +140,10 @@ r = await as(E, (q) => q("update programmes set accreditation_status = 'approved
 check("editor cannot change accreditation", !r.ok && r.error.code === "42501", errText(r));
 r = await as(E, (q) => q("insert into programmes (slug, title, short_title, summary, accreditation_status) values ('drones', 'Drones', 'Drones', 'x', 'proposed')"));
 check("editor cannot create a programme with accreditation wording", !r.ok && r.error.code === "42501", errText(r));
+r = await as(E, (q) => q("update programmes set accreditation_wording = 'Accredited' where slug = 'nd-computer-science'"));
+check("editor cannot change the ND accreditation wording", !r.ok && r.error.code === "42501", errText(r));
+r = await as(E, (q) => q("update programmes set fees = 'To be confirmed', delivery_format = 'On campus' where slug = 'nd-computer-science' returning slug"));
+check("editor fills in programme facts", r.ok && r.r.rowCount === 1, errText(r));
 r = await as(E, (q) => q("insert into bootcamps (slug, category, title, summary) values ('drone-basics', 'robotics-electronics', 'Drone Basics', 'Fly safely') returning slug"));
 check("editor adds a bootcamp", r.ok, errText(r));
 let act = await one("select actor_name, action from activity where entity = 'bootcamps' and entity_id = 'drone-basics' order by id desc limit 1");
@@ -303,6 +307,14 @@ check("task links must be dashboard pages", !r.ok && r.error.code === "23514", e
 // ---------------------------------------------------------------- admin
 r = await as(A, (q) => q("update programmes set accreditation_status = 'proposed', management_authorized = true where slug = 'robotics-embedded-systems'"));
 check("admin changes accreditation", r.ok && r.r.rowCount === 1, errText(r));
+r = await as(A, (q) => q("update programmes set management_authorized = true where slug = 'nd-computer-science' and accreditation_wording is not null"));
+check("admin authorises the proposed ND wording", r.ok && r.r.rowCount === 1, errText(r));
+r = await as(A, (q) => q("update programmes set accreditation_wording = 'NBTE-accredited' where slug = 'professional-certificate-cybersecurity'"));
+check("certificates can't be described as NBTE-accredited", !r.ok && r.error.code === "23514", errText(r));
+r = await as(A, (q) => q("update programmes set qualification_type = 'professional_certificate' where slug = 'nd-computer-science'"));
+check("NBTE wording can't move onto a certificate", !r.ok && r.error.code === "23514", errText(r));
+r = await as(A, (q) => q("update site_settings set portal_url = 'http://portal.example.com' where id = 1"));
+check("Student Login link must be https", !r.ok && r.error.code === "23514", errText(r));
 r = await as(A, (q) => q("update profiles set role = 'editor' where id = $1", [ids.admin]));
 check("can't demote the last administrator", !r.ok && /administrator/.test(r.error.message), errText(r));
 r = await as(A, (q) => q("update profiles set active = false where id = $1", [ids.admin]));
@@ -345,7 +357,7 @@ check("deactivated staff lose access", r.ok && r.r.rows[0].s === false && r.r.ro
 r = await as(F, (q) => q("update bootcamps set title = 'x' where slug = 'drone-basics'"));
 check("deactivated staff can't edit", r.ok && r.r.rowCount === 0, errText(r));
 r = await as(S, (q) => q("select (select count(*)::int from learners) l, (select count(*)::int from programmes) p"));
-check("signed-up stranger sees only public content", r.ok && r.r.rows[0].l === 0 && r.r.rows[0].p === 3, errText(r));
+check("signed-up stranger sees only public content", r.ok && r.r.rows[0].l === 0 && r.r.rows[0].p === 6, errText(r));
 r = await as(S, (q) => q("insert into enquiries (type, full_name, phone, consent, status) values ('general', 'Stranger', '0809 000 0000', true, 'closed')"));
 check("stranger's enquiry is forced to new", r.ok && (await one("select status from enquiries where full_name = 'Stranger'")).status === "new", errText(r));
 

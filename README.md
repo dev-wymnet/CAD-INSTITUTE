@@ -2,7 +2,7 @@
 
 The website and staff dashboard for CAD Institute of Technology, Nigeria.
 
-- **Public website**: programmes, CAD Tech Bootcamps, corporate training, the Digital Hub & Tech Boutique, admissions and registration forms, news and events, student projects, and certificate verification (`/verify`).
+- **Public website**: the National Diploma (ND) in Computer Science and the professional certificates in Cybersecurity and Artificial Intelligence (with a learning pathway that keeps them distinct), skills programmes, CAD Tech Bootcamps, corporate training, the Digital Hub & Tech Boutique, career paths, Meet the Instructors, Visit CAD Institute, the Request Programme Details form, admissions and registration forms, news and events, Projects Built at CAD, the Student Login link, and certificate verification (`/verify`).
 - **Staff dashboard** (`/dashboard`): enquiries and follow-ups, learners, enrolments, fees with printable receipts, certificates of completion, Hub & Boutique sales and stock, courses and cohorts, all website content and FAQs, reports, search, a shared task list, team roles and permissions, an activity log, and full backups. Staff guide: `/dashboard/guide`.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4, GSAP and Supabase (Postgres, Auth, Storage).
@@ -51,7 +51,7 @@ Until the database is set up, the public site shows the built-in content in `src
 - `src/lib/dashboard/resources.ts`: every dashboard module described as data (list columns, form fields, permissions). Most new modules are a table plus an entry here.
 - A new dashboard page folder also needs a `loading.tsx` (one line re-exporting a placeholder from `src/components/dashboard/skeletons.tsx`), so clicks show something at once. Without it, `pnpm dev` reports an "Instant" issue for that page.
 - `src/lib/access.ts` and `src/lib/auth.ts`: roles and permission areas.
-- `src/lib/accreditation.ts`: the only place that decides any NSQ wording; nothing is shown without management authorisation (and evidence for "approved").
+- `src/lib/accreditation.ts`: the only place that decides any accreditation wording (NSQ for skills programmes, the ND's NBTE sentence); nothing is shown without management authorisation (and evidence for "approved"), and professional certificates never carry NBTE wording.
 - `supabase/`: the database. See [supabase/README.md](supabase/README.md).
 
 ## Hosting (Cloudflare)
@@ -62,6 +62,7 @@ The site runs on Cloudflare Workers through OpenNext (`open-next.config.ts`, `wr
 
 - Set the environment variables on the host, with `NEXT_PUBLIC_SITE_URL` as the real domain.
 - In Supabase → **Authentication**, turn off "Allow new users to sign up" (staff are added from the dashboard) and set the Site URL to the real domain.
-- Run `supabase/setup.sql`, create the first administrator, add contact details under **Settings**.
+- Run `supabase/setup.sql`, create the first administrator, add contact details under **Settings**. A database set up before November 2026 needs `setup.sql` run once more for the go-live update (the dashboard's Settings → Database says so); it keeps all data.
+- Before launch, with management: approve the ND accreditation wording (Programmes → ND → Accreditation, then tick "Management has authorised publishing this wording"); confirm each qualification's entry requirements, duration, delivery format, fees and awarding body; add the confirmed Abuja address, phone, email and WhatsApp number, facility photos and the Student Login (Control 53) link under **Settings**; publish instructors once their details are approved; replace placeholder photos with authentic ones. Projects Built at CAD and Meet the Instructors stay hidden until their first entry is published.
 - If the Supabase keys were ever shared (for example in a chat), rotate them in Supabase → Project Settings → API and update the environment.
 - Download a full backup from **Settings → Backup** every month.

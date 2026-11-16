@@ -4,10 +4,10 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 
 /**
  * The database structure this code expects (public.app_meta "schema_version",
- * set at the end of supabase/migrations/20261010000300_security.sql). Raise
- * both together when a new migration changes the structure.
+ * set at the end of the latest migration in supabase/migrations). Raise both
+ * together when a new migration changes the structure.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export type SetupStatus = "missing-keys" | "no-database" | "outdated" | "no-admin" | "ready";
 

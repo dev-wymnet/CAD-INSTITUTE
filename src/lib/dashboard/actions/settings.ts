@@ -15,7 +15,17 @@ const normalisePhone = (value: string) => {
   return digits.length === 11 && digits.startsWith("0") ? `234${digits.slice(1)}` : digits;
 };
 
-/** Contact details, social links and the site-wide announcement. */
+/** The facility photo gallery arrives as a JSON list of uploaded photo links. */
+const photoList = (value: string): string[] => {
+  try {
+    const list: unknown = JSON.parse(value || "[]");
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string" && /^(https:\/\/|\/)\S+$/.test(x)).slice(0, 24) : [];
+  } catch {
+    return [];
+  }
+};
+
+/** Contact details, facility photos, the Student Login link, social links and the site-wide announcement. */
 export async function saveSiteSettings(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireAccess("site", "edit");
   const errors: Record<string, string> = {};
@@ -24,14 +34,15 @@ export async function saveSiteSettings(_prev: FormState, fd: FormData): Promise<
   const email = text(fd, "email").toLowerCase();
   if (email && !EMAIL.test(email)) errors.email = "Enter a valid email address";
 
-  const row: Record<string, string | boolean | null> = {
+  const row: Record<string, string | string[] | boolean | null> = {
     phone: text(fd, "phone") || null,
     whatsapp,
     email: email || null,
     address: text(fd, "address") || null,
     hours: text(fd, "hours") || null,
+    facility_photos: photoList(text(fd, "facility_photos")),
   };
-  for (const key of ["map_url", "facebook", "instagram", "x", "linkedin", "youtube", "tiktok"]) {
+  for (const key of ["map_url", "portal_url", "facebook", "instagram", "x", "linkedin", "youtube", "tiktok"]) {
     const value = text(fd, key);
     if (value && !/^https:\/\/\S+$/.test(value)) errors[key] = "Paste the full link, starting with https://";
     row[key] = value || null;

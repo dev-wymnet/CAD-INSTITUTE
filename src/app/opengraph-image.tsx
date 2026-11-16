@@ -34,8 +34,8 @@ function board() {
     })
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<defs><radialGradient id="glow"><stop offset="0" stop-color="#3ddcff" stop-opacity="0.95"/><stop offset="0.5" stop-color="#3ddcff" stop-opacity="0.25"/><stop offset="1" stop-color="#3ddcff" stop-opacity="0"/></radialGradient>
-<style>polyline{fill:none;stroke:#3ddcff;stroke-opacity:.26;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.pad{fill:#080d0d;stroke:#3ddcff;stroke-opacity:.5;stroke-width:1.4}.glow{fill:url(#glow)}.dot{fill:#ffffff}.sig{stroke-opacity:1;stroke-width:3}</style></defs>
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.95"/><stop offset="0.5" stop-color="#2dd4bf" stop-opacity="0.25"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+<style>polyline{fill:none;stroke:#2dd4bf;stroke-opacity:.26;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.pad{fill:#0a1730;stroke:#2dd4bf;stroke-opacity:.5;stroke-width:1.4}.glow{fill:url(#glow)}.dot{fill:#ffffff}.sig{stroke-opacity:1;stroke-width:3}</style></defs>
 ${lines}${pads}${lit}</svg>`;
 }
 
@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
   const svg = `data:image/svg+xml;utf8,${encodeURIComponent(board())}`;
   return new ImageResponse(
     (
-      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", background: "#080d0d", color: "#ffffff", fontFamily: "Inter" }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", background: "#0a1730", color: "#ffffff", fontFamily: "Inter" }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- rendered to PNG by next/og, not a page */}
         <img src={svg} width={W} height={H} alt="" style={{ position: "absolute", inset: 0 }} />
         <div
@@ -62,21 +62,21 @@ export default async function OpengraphImage() {
             position: "absolute",
             inset: 0,
             display: "flex",
-            backgroundImage: "linear-gradient(90deg, #080d0d 0%, rgba(8,13,13,0.96) 40%, rgba(8,13,13,0.35) 72%, rgba(8,13,13,0) 100%)",
+            backgroundImage: "linear-gradient(90deg, #0a1730 0%, rgba(10,23,48,0.96) 40%, rgba(10,23,48,0.35) 72%, rgba(10,23,48,0) 100%)",
           }}
         />
         <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>
-            <div style={{ position: "relative", display: "flex", width: 34, height: 34, background: "#3ddcff" }}>
-              <div style={{ position: "absolute", right: 0, bottom: 0, width: 15, height: 15, background: "#080d0d" }} />
+            <div style={{ position: "relative", display: "flex", width: 34, height: 34, background: "#2dd4bf" }}>
+              <div style={{ position: "absolute", right: 0, bottom: 0, width: 15, height: 15, background: "#0a1730" }} />
             </div>
             {site.name}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 26, maxWidth: 760 }}>
-            <div style={{ fontSize: 70, fontWeight: 700, lineHeight: 1.04, letterSpacing: -2.5 }}>{site.headline}</div>
-            <div style={{ fontSize: 27, color: "#a3b0b2", whiteSpace: "nowrap" }}>Telecommunications · Smart Infrastructure · IoT · Robotics</div>
+            <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.06, letterSpacing: -2 }}>{site.headline}</div>
+            <div style={{ fontSize: 27, color: "#a6b3c4", whiteSpace: "nowrap" }}>ND Computer Science · Artificial Intelligence · Cybersecurity</div>
           </div>
-          <div style={{ display: "flex", fontSize: 32, fontWeight: 600, color: "#3ddcff" }}>{site.tagline}</div>
+          <div style={{ display: "flex", fontSize: 30, fontWeight: 600, color: "#2dd4bf" }}>{site.tagline}</div>
         </div>
       </div>
     ),

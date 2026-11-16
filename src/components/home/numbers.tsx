@@ -15,13 +15,13 @@ const pills: { label: string; x: string; y: number; r: number; o: number; tone: 
   { label: "Career-Ready", x: "43.2%", y: 200, r: 5, o: 2, tone: "bg-white text-ink" },
   { label: "Future-Proof", x: "61%", y: 174, r: -26, o: 4, tone: "bg-white/10 text-white" },
   { label: "Innovation-Driven", x: "76.8%", y: 228, r: 8, o: 5, tone: "bg-accent text-ink" },
-  { label: "Robotics • IoT • Telecom", x: "89%", y: 157, r: -6, o: 6, tone: "bg-violet text-white" },
+  { label: "Computer Science • AI • Cybersecurity", x: "86%", y: 157, r: -6, o: 6, tone: "bg-violet text-white" },
 ];
 
 export function Numbers({ stats }: { stats: { bootcamps: number; areas: number; services: number } }) {
   const items: Stat[] = [
     { value: stats.bootcamps, unit: "Courses", text: "Bootcamps and short courses across AI, robotics, IoT, networking and digital business.", tone: "accent" },
-    { value: stats.areas, unit: "Areas", text: "Smart Infrastructure & IoT, Telecoms & Networks, and Robotics & Embedded Systems.", tone: "light" },
+    { value: stats.areas, unit: "Programmes", text: "The ND in Computer Science, professional certificates in Cybersecurity and AI, and practical skills programmes.", tone: "light" },
     { value: stats.services, unit: "Services", text: "Walk-in digital services at the CAD Digital Hub, from printing to online applications.", tone: "dark" },
   ];
 

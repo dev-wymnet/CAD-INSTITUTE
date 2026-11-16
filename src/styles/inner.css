@@ -16,7 +16,7 @@
     color: var(--c-dark);
   }
   body:has([data-nav="light"]) .nav__brand-light {
-    color: rgb(8 13 13 / 0.6);
+    color: rgb(10 23 48 / 0.6);
   }
   body:has([data-nav="light"]) .nav__brand-mark::after {
     background: var(--c-light-field);
@@ -422,7 +422,7 @@
   }
   .pcard--3 {
     background: color-mix(in oklab, var(--c-accent) 32%, white);
-    color: #0b3540;
+    color: #134e4a;
   }
   .pcard__art {
     position: absolute;
@@ -430,7 +430,7 @@
     right: -20px;
     width: 160px;
     height: 160px;
-    color: rgb(8 13 13 / 0.06);
+    color: rgb(10 23 48 / 0.06);
   }
   .pcard__title {
     position: relative;
@@ -510,7 +510,7 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(to bottom, rgb(8 13 13 / 0.1), rgb(8 13 13 / 0.75));
+    background: linear-gradient(to bottom, rgb(10 23 48 / 0.1), rgb(10 23 48 / 0.75));
   }
   .fcard--image img {
     position: absolute;
@@ -650,7 +650,7 @@
     height: 24px;
     margin-top: 6px;
     border-radius: var(--r-pill);
-    background: #141c1c;
+    background: #13223b;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
     transition: background-color 0.5s ease;
   }
@@ -894,7 +894,7 @@
     line-height: var(--lh-l);
   }
   .tile--accent .tile__text {
-    color: rgb(8 13 13 / 0.7);
+    color: rgb(10 23 48 / 0.7);
   }
   @media (max-width: 991px) {
     .tiles {
@@ -1085,7 +1085,7 @@
     background: var(--c-white);
   }
   .tech--light .tech__item {
-    color: rgb(8 13 13 / 0.38);
+    color: rgb(10 23 48 / 0.38);
   }
 
   /* ================================================================
@@ -1457,7 +1457,7 @@
     align-items: center;
     gap: 14px;
     margin-top: var(--g-3xl);
-    border: 1px dashed rgb(8 13 13 / 0.15);
+    border: 1px dashed rgb(10 23 48 / 0.15);
     border-radius: var(--r-xl);
     padding: var(--g-4xl) var(--g-l);
     text-align: center;
@@ -1763,7 +1763,7 @@
     color: var(--c-dark);
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: rgb(8 13 13 / 0.25);
+    text-decoration-color: rgb(10 23 48 / 0.25);
     text-underline-offset: 5px;
     transition: text-decoration-color 0.3s ease;
   }

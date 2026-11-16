@@ -9,6 +9,7 @@ Everything the website and dashboard store lives in Supabase (Postgres, Auth, St
 | `migrations/20261010000200_operations.sql` | Enquiries, newsletter, learners, enrolments, payments, sales, certificates, tasks, reply templates, and the summary views. |
 | `migrations/20261010000300_security.sql` | Row-level security for every table, API grants, file storage buckets, the schema version. |
 | `migrations/20261010000900_seed.sql` | Starting content (generated; runs only once). |
+| `migrations/20261116000000_go_live.sql` | Go-live update: qualification types (ND, professional certificates), the ND accreditation wording (admin-only, hidden until authorised; certificates can never say NBTE), delivery format and fees, instructor qualifications and expertise, software/AI/cybersecurity project categories, the Student Login link and facility photos, plus the ND and certificate programmes (added once). |
 | `setup.sql` | All of the above in order: the one file to paste into the SQL editor (generated). |
 | `tests/stub.sql` | Stand-ins for Supabase's roles, auth and storage, used only by `pnpm db:test`. |
 

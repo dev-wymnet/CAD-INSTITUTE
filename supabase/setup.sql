@@ -2,7 +2,7 @@
 -- Paste this whole file into Supabase → SQL Editor → New query, then press Run.
 -- It is safe to run again: it updates the structure and security rules, and
 -- never duplicates, overwrites or restores content.
--- Generated from supabase/migrations (5 files) by scripts/generate-seed.ts.
+-- Generated from supabase/migrations (6 files) by scripts/generate-seed.ts.
 
 -- ==========================================================================
 -- 20261010000000_foundation.sql
@@ -1597,28 +1597,29 @@ begin
     on conflict do nothing;
 
     insert into public.faqs (topic, question, answer, sort) values
-      ('programmes', 'Who are the programmes for?', 'School leavers, career changers and working technicians who want practical, hands-on technology skills in smart infrastructure, telecommunications or robotics.', 0),
-      ('programmes', 'What qualification will I receive?', 'Qualification and certification details for each programme are published on its page once confirmed by CAD Institute management. Ask our admissions team for the latest position.', 1),
-      ('programmes', 'How long are the programmes and when do they start?', 'Durations and intake dates will be announced on each programme page. Send an enquiry and we will let you know as soon as the next intake is confirmed.', 2),
-      ('programmes', 'Do I need experience before I start?', 'Entry requirements are being finalised. Many learners start with no prior technical experience, and our team can advise on the best starting point for you.', 3),
-      ('programmes', 'Is the training practical?', 'Yes. Programmes are built around lab sessions, real equipment and projects that follow a Problem, Design, Build, Test and Final Project structure.', 4),
-      ('bootcamps', 'Are bootcamps NSQ qualifications?', 'No. CAD Tech Bootcamps are short, practical courses run by CAD Institute and are not NSQ qualifications. Our team confirms certificate details for each bootcamp when you register.', 5),
-      ('bootcamps', 'How much does a bootcamp cost?', 'Fees are published on each bootcamp page as cohorts are scheduled. Register your interest and we will send the fee and dates for your course.', 6),
-      ('bootcamps', 'Can I learn online?', 'Bootcamps can run in person, online or hybrid. The format for each cohort is shown on the bootcamp page once it is confirmed.', 7),
-      ('bootcamps', 'Do I need my own laptop or kit?', 'Requirements depend on the course. Where kits or components are needed, they will be listed, and selected items are available from the CAD Tech Boutique.', 8),
-      ('bootcamps', 'Can my company book a private bootcamp?', 'Yes. Any bootcamp can be adapted for a team through our corporate and institutional training service.', 9),
-      ('corporate', 'Which organisations do you train?', 'Government ministries and agencies, SMEs, NGOs, schools, private companies and professional organisations.', 10),
-      ('corporate', 'Can training take place at our premises?', 'Yes. Training can be delivered at CAD Institute, at your premises or online, depending on the topic and equipment needed.', 11),
-      ('corporate', 'Can you customise the content?', 'Every corporate programme starts with your goals. We tailor topics, depth, schedule and examples to your team and sector.', 12),
-      ('corporate', 'How do we get a proposal?', 'Send the request form with your organisation''s details and training needs, and our team will follow up to scope a proposal.', 13),
-      ('admissions', 'How do I apply for a skills programme?', 'Complete the online application with your details, the programme you are interested in and your preferred schedule and intake. Our admissions team will contact you with next steps.', 14),
-      ('admissions', 'Is there an application fee?', 'Any fees will be confirmed by our admissions team before you enrol. There is no charge to send an enquiry or application through this website.', 15),
-      ('admissions', 'What happens after I apply?', 'We review your application, contact you by phone, WhatsApp or email, answer your questions and confirm the next available intake.', 16),
-      ('admissions', 'Can I visit before I apply?', 'Yes. You are welcome to visit the institute and the CAD Digital Hub. Contact us to arrange a convenient time.', 17),
-      ('hub', 'Do I need to be a student to use the Digital Hub?', 'No. The CAD Digital Hub & Tech Boutique is open to everyone for walk-in digital services and technology products.', 18),
-      ('hub', 'How much do services cost?', 'Service prices are displayed at the Hub and can be confirmed on WhatsApp before you visit.', 19),
-      ('hub', 'Can I order products in advance?', 'Yes. Send an enquiry on WhatsApp with the product you need and we will confirm availability and price.', 20),
-      ('hub', 'Do you stock kits for CAD courses?', 'Selected robotics kits, microcontroller kits, sensors and networking accessories are stocked to support CAD training.', 21)
+      ('programmes', 'What is the difference between the ND and the professional certificates?', 'The National Diploma (ND) in Computer Science is a diploma programme offered through our partner institution. The professional certificates in Cybersecurity and Artificial Intelligence are separate, additional certificates available through our partner institution in Canada. Our admissions team will confirm the awarding institution for each qualification.', 0),
+      ('programmes', 'Who are the programmes for?', 'School leavers, career changers and working professionals who want a recognised foundation in computer science, practical skills in artificial intelligence and cybersecurity, or hands-on training in smart infrastructure, telecommunications or robotics.', 1),
+      ('programmes', 'What qualification will I receive?', 'Qualification and certification details for each programme are published on its page once confirmed by CAD Institute management. Ask our admissions team for the latest position.', 2),
+      ('programmes', 'How long are the programmes and when do they start?', 'Durations and intake dates will be announced on each programme page. Send an enquiry and we will let you know as soon as the next intake is confirmed.', 3),
+      ('programmes', 'Do I need experience before I start?', 'Entry requirements are being finalised. Many learners start with no prior technical experience, and our team can advise on the best starting point for you.', 4),
+      ('programmes', 'Is the training practical?', 'Yes. Alongside the theory, learners build applications, work on AI projects, complete cybersecurity exercises and use real equipment in the lab, with projects that follow a Problem, Design, Build, Test and Final Project structure.', 5),
+      ('bootcamps', 'Are bootcamps NSQ qualifications?', 'No. CAD Tech Bootcamps are short, practical courses run by CAD Institute and are not NSQ qualifications. Our team confirms certificate details for each bootcamp when you register.', 6),
+      ('bootcamps', 'How much does a bootcamp cost?', 'Fees are published on each bootcamp page as cohorts are scheduled. Register your interest and we will send the fee and dates for your course.', 7),
+      ('bootcamps', 'Can I learn online?', 'Bootcamps can run in person, online or hybrid. The format for each cohort is shown on the bootcamp page once it is confirmed.', 8),
+      ('bootcamps', 'Do I need my own laptop or kit?', 'Requirements depend on the course. Where kits or components are needed, they will be listed, and selected items are available from the CAD Tech Boutique.', 9),
+      ('bootcamps', 'Can my company book a private bootcamp?', 'Yes. Any bootcamp can be adapted for a team through our corporate and institutional training service.', 10),
+      ('corporate', 'Which organisations do you train?', 'Government ministries and agencies, SMEs, NGOs, schools, private companies and professional organisations.', 11),
+      ('corporate', 'Can training take place at our premises?', 'Yes. Training can be delivered at CAD Institute, at your premises or online, depending on the topic and equipment needed.', 12),
+      ('corporate', 'Can you customise the content?', 'Every corporate programme starts with your goals. We tailor topics, depth, schedule and examples to your team and sector.', 13),
+      ('corporate', 'How do we get a proposal?', 'Send the request form with your organisation''s details and training needs, and our team will follow up to scope a proposal.', 14),
+      ('admissions', 'How do I apply for a skills programme?', 'Complete the online application with your details, the programme you are interested in and your preferred schedule and intake. Our admissions team will contact you with next steps.', 15),
+      ('admissions', 'Is there an application fee?', 'Any fees will be confirmed by our admissions team before you enrol. There is no charge to send an enquiry or application through this website.', 16),
+      ('admissions', 'What happens after I apply?', 'We review your application, contact you by phone, WhatsApp or email, answer your questions and confirm the next available intake.', 17),
+      ('admissions', 'Can I visit before I apply?', 'Yes. You are welcome to visit the institute and the CAD Digital Hub. Contact us to arrange a convenient time.', 18),
+      ('hub', 'Do I need to be a student to use the Digital Hub?', 'No. The CAD Digital Hub & Tech Boutique is open to everyone for walk-in digital services and technology products.', 19),
+      ('hub', 'How much do services cost?', 'Service prices are displayed at the Hub and can be confirmed on WhatsApp before you visit.', 20),
+      ('hub', 'Can I order products in advance?', 'Yes. Send an enquiry on WhatsApp with the product you need and we will confirm availability and price.', 21),
+      ('hub', 'Do you stock kits for CAD courses?', 'Selected robotics kits, microcontroller kits, sensors and networking accessories are stocked to support CAD training.', 22)
     on conflict do nothing;
 
     insert into public.reply_templates (title, body, sort) values
@@ -1634,3 +1635,179 @@ begin
     insert into public.app_meta (key, value) values ('content_seeded', now()::text);
   end if;
 end $seed$;
+
+-- ==========================================================================
+-- 20261116000000_go_live.sql
+-- ==========================================================================
+-- CAD Institute of Technology: go-live update (management's review brief).
+--   * Qualification types: the National Diploma (ND) in Computer Science and
+--     the additional professional certificates (Cybersecurity, Artificial
+--     Intelligence) through the partner institution in Canada, kept distinct
+--     from the skills programmes.
+--   * ND accreditation wording: proposed here, shown only after management
+--     authorises it. Professional certificates can never carry NBTE wording.
+--   * Programme facts for the FAQs: delivery format and fees.
+--   * Instructors: qualifications and areas of expertise.
+--   * Student projects: software, AI and cybersecurity categories.
+--   * Settings: the Student Login (learning portal) link and facility photos.
+-- Safe to run again: structure is added only when missing, and the starting
+-- content below is added once only.
+
+-- ---------------------------------------------------------------------------
+-- Programmes
+-- ---------------------------------------------------------------------------
+alter table public.programmes
+  add column if not exists qualification_type text not null default 'skills',
+  add column if not exists accreditation_wording text,
+  add column if not exists delivery_format text,
+  add column if not exists fees text;
+
+alter table public.programmes drop constraint if exists programmes_qualification_type_check;
+alter table public.programmes add constraint programmes_qualification_type_check
+  check (qualification_type in ('skills', 'nd', 'professional_certificate'));
+
+-- Brief §2: the professional certificates must never be described as
+-- NBTE-accredited, whoever edits them.
+alter table public.programmes drop constraint if exists programmes_certificate_not_nbte;
+alter table public.programmes add constraint programmes_certificate_not_nbte
+  check (
+    qualification_type <> 'professional_certificate'
+    or (coalesce(accreditation_wording, '') !~* 'nbte'
+        and coalesce(approved_title, '') !~* 'nbte'
+        and coalesce(awarding_body, '') !~* 'nbte'
+        and coalesce(quality_assurance_body, '') !~* 'nbte')
+  );
+
+-- The accreditation wording joins the fields only administrators may change.
+create or replace function public.guard_accreditation()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or public.is_admin() then
+    return new;
+  end if;
+  if tg_op = 'INSERT' then
+    if new.accreditation_status <> 'none' or new.management_authorized or new.evidence_on_file
+       or new.evidence_path is not null or new.proposed_qualification_focus is not null
+       or new.approved_title is not null or new.nsq_level is not null
+       or new.awarding_body is not null or new.quality_assurance_body is not null
+       or new.accreditation_wording is not null then
+      raise exception 'Only an administrator can set accreditation details' using errcode = '42501';
+    end if;
+  elsif (new.accreditation_status, new.management_authorized, new.evidence_on_file, new.evidence_path,
+         new.proposed_qualification_focus, new.approved_title, new.nsq_level, new.awarding_body,
+         new.quality_assurance_body, new.accreditation_wording)
+        is distinct from
+        (old.accreditation_status, old.management_authorized, old.evidence_on_file, old.evidence_path,
+         old.proposed_qualification_focus, old.approved_title, old.nsq_level, old.awarding_body,
+         old.quality_assurance_body, old.accreditation_wording) then
+    raise exception 'Only an administrator can change accreditation details' using errcode = '42501';
+  end if;
+  return new;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Instructors (brief §7)
+-- ---------------------------------------------------------------------------
+alter table public.instructors
+  add column if not exists qualifications text,
+  add column if not exists expertise text[] not null default '{}';
+
+-- ---------------------------------------------------------------------------
+-- Student projects (brief §5)
+-- ---------------------------------------------------------------------------
+alter table public.projects drop constraint if exists projects_category_check;
+alter table public.projects add constraint projects_category_check
+  check (category in ('robots', 'smart-home', 'iot', 'telecom', 'embedded', 'software', 'ai', 'cybersecurity'));
+
+-- ---------------------------------------------------------------------------
+-- Settings (brief §8 and §12)
+-- ---------------------------------------------------------------------------
+alter table public.site_settings
+  add column if not exists portal_url text,
+  add column if not exists facility_photos text[] not null default '{}';
+
+alter table public.site_settings drop constraint if exists site_settings_portal_url_check;
+alter table public.site_settings add constraint site_settings_portal_url_check
+  check (portal_url is null or portal_url ~ '^https://\S+$');
+
+-- ---------------------------------------------------------------------------
+-- Starting content for the new qualifications (added once). The ND's NBTE
+-- wording is only a proposal: it stays hidden until an administrator ticks
+-- "Management has authorised publishing this wording".
+-- ---------------------------------------------------------------------------
+do $golive$
+begin
+  if not exists (select 1 from public.app_meta where key = 'content_go_live') then
+    insert into public.programmes
+      (slug, title, short_title, summary, overview, approach, image, second_image, highlights, topics,
+       qualification_type, accreditation_wording, management_authorized, sort)
+    values
+      ('nd-computer-science',
+       'National Diploma (ND) in Computer Science',
+       'ND Computer Science',
+       'A National Diploma in Computer Science offered through our partner institution, building a strong foundation in programming, application development, databases, networks and computer systems.',
+       'The National Diploma (ND) in Computer Science gives learners a recognised academic foundation in computing. Learners study how computer systems, software and networks work, then put that knowledge into practice in the lab by writing programs, building applications and working with databases and networks.',
+       'Lectures are paired with practical lab sessions. Learners write and test code, build working applications and complete a supervised project, so they finish with both the qualification and evidence of what they can do.',
+       '/images/placeholder/code-monitors.jpg',
+       '/images/placeholder/student-laptop.jpg',
+       array['Programming', 'Application development', 'Networks & systems']::text[],
+       array['Introduction to computing', 'Programming fundamentals', 'Object-oriented programming', 'Web and application development',
+             'Database design and management', 'Computer hardware and maintenance', 'Operating systems',
+             'Networking and data communication', 'Systems analysis and design', 'Supervised project']::text[],
+       'nd',
+       'NBTE-accredited through our partner institution',
+       false,
+       0),
+      ('professional-certificate-cybersecurity',
+       'Professional Certificate in Cybersecurity',
+       'Cybersecurity Certificate',
+       'An additional professional certificate in cybersecurity, available through our partner institution in Canada, with hands-on exercises in protecting systems, networks and data.',
+       'This professional certificate builds practical cybersecurity skills alongside or after the ND. Learners study common threats and how organisations defend against them, then practise securing systems and networks in guided exercises.',
+       'Every topic ends in a practical exercise: configuring systems securely, spotting weaknesses and responding to simulated incidents, always within safe, ethical lab conditions.',
+       '/images/placeholder/smart-lock-app.jpg',
+       '/images/placeholder/rack-cabling.jpg',
+       array['Security fundamentals', 'Network defence', 'Hands-on exercises']::text[],
+       array['Cybersecurity fundamentals', 'Threats, vulnerabilities and risk', 'Network security', 'System hardening',
+             'Identity and access management', 'Security monitoring', 'Incident response',
+             'Ethical and legal practice', 'Practical security exercises']::text[],
+       'professional_certificate',
+       null,
+       false,
+       0),
+      ('professional-certificate-artificial-intelligence',
+       'Professional Certificate in Artificial Intelligence',
+       'AI Certificate',
+       'An additional professional certificate in artificial intelligence, available through our partner institution in Canada, with practical AI projects using data and modern AI tools.',
+       'This professional certificate introduces the ideas behind artificial intelligence and how it is used today. Learners work with data, explore machine learning and use modern AI tools to build small, practical AI projects.',
+       'Learning is project-led: learners prepare data, try out models and AI tools, and finish with a working AI project they can demonstrate and explain.',
+       '/images/placeholder/ai-chip.jpg',
+       '/images/placeholder/code-laptop.jpg',
+       array['AI foundations', 'Data & machine learning', 'AI projects']::text[],
+       array['Foundations of artificial intelligence', 'Python for AI', 'Working with data', 'Machine learning basics',
+             'Generative AI tools', 'Prompt design', 'Building simple AI applications', 'Responsible and ethical AI',
+             'Practical AI project']::text[],
+       'professional_certificate',
+       null,
+       false,
+       0)
+    on conflict (slug) do nothing;
+
+    -- Brief §1: make the difference between the ND and the certificates clear.
+    insert into public.faqs (topic, question, answer, sort)
+    select 'programmes',
+           'What is the difference between the ND and the professional certificates?',
+           'The National Diploma (ND) in Computer Science is a diploma programme offered through our partner institution. The professional certificates in Cybersecurity and Artificial Intelligence are separate, additional certificates available through our partner institution in Canada. Our admissions team will confirm the awarding institution for each qualification.',
+           0
+    where not exists (
+      select 1 from public.faqs where question = 'What is the difference between the ND and the professional certificates?'
+    );
+
+    insert into public.app_meta (key, value) values ('content_go_live', now()::text);
+  end if;
+end $golive$;
+
+-- ---------------------------------------------------------------------------
+-- The schema version this code expects (src/lib/dashboard/setup-status.ts).
+-- ---------------------------------------------------------------------------
+insert into public.app_meta (key, value) values ('schema_version', '3')
+on conflict (key) do update set value = excluded.value;

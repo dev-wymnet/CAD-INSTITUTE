@@ -32,7 +32,7 @@ export default async function CertificatePage({ params }: PageProps<"/dashboard/
   if (!c) notFound();
 
   const verifyUrl = `${site.url.replace(/\/$/, "")}/verify/${c.code}`;
-  const qr = await QRCode.toString(verifyUrl, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#111616", light: "#ffffff00" } });
+  const qr = await QRCode.toString(verifyUrl, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#12233f", light: "#ffffff00" } });
   const revoked = c.status === "revoked";
 
   return (

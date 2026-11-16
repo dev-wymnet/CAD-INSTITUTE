@@ -11,11 +11,12 @@ import { TechMarquee } from "@/components/home/tech-marquee";
 import { CtaRibbons } from "@/components/home/cta-ribbons";
 import { Instructors, Testimonials } from "@/components/sections/people";
 import { reveal } from "@/lib/reveal";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About CAD Institute",
   description:
-    "CAD Institute of Technology is a practical technology and skills institution: skills programmes, professional bootcamps and the CAD Digital Hub & Tech Boutique under one roof.",
+    "CAD Institute of Technology in Abuja brings together academic qualifications, practical technology skills and career preparation: the ND in Computer Science, professional certificates in AI and Cybersecurity, skills programmes and bootcamps.",
 };
 
 export default function AboutPage() {
@@ -23,9 +24,9 @@ export default function AboutPage() {
     <>
       <InnerHero
         background="aurora"
-        eyebrow={{ tag: "CAD", text: "Learn. Build. Innovate.", href: "/programmes" }}
-        title="A Practical Home for Technology Skills"
-        details="Skills programmes, professional bootcamps and digital services, built around the way people really learn technology: by doing."
+        eyebrow={{ tag: "CAD", text: site.tagline, href: "/programmes" }}
+        title="Qualifications, Practical Skills and Careers in Technology"
+        details="Academic qualifications, hands-on technology training and career preparation, built around the way people really learn technology: by doing."
         actions={
           <>
             <ButtonLink href="/programmes">Explore Programmes</ButtonLink>
@@ -47,10 +48,10 @@ export default function AboutPage() {
             </p>
             <div {...reveal(100)}>
               <ScrollCharReveal className="about__statement" as="h2">
-                CAD Institute of Technology is a practical technology and skills institution, not a conventional computer
-                training centre. We teach telecommunications, smart infrastructure, IoT and robotics on real equipment, run
-                professional bootcamps for fast upskilling and serve our community through the CAD Digital Hub & Tech
-                Boutique.
+                CAD Institute of Technology combines academic qualifications, practical technology skills and career
+                preparation. Learners study for the National Diploma in Computer Science, add professional certificates in
+                artificial intelligence and cybersecurity, train on real equipment in our skills programmes and bootcamps,
+                and prepare for work with dedicated career support.
               </ScrollCharReveal>
             </div>
           </div>
@@ -70,7 +71,7 @@ export default function AboutPage() {
           />
           <FeatureCards
             cards={[
-              { title: "Skills Programmes", text: "Practical programmes in smart infrastructure, telecoms and robotics.", Icon: GraduationCap, href: "/programmes" },
+              { title: "Qualifications & Programmes", text: "The ND in Computer Science, AI and Cybersecurity certificates, and skills programmes.", Icon: GraduationCap, href: "/programmes" },
               { title: "CAD Tech Bootcamps", text: "Short courses in AI, robotics, IoT, networking and digital business.", Icon: Cpu, image: "/images/placeholder/workbench-glow.jpg", href: "/bootcamps" },
               { title: "Digital Hub & Tech Boutique", text: "Walk-in digital services, accessories and learning kits.", Icon: Store, href: "/digital-hub" },
             ]}
@@ -110,14 +111,14 @@ export default function AboutPage() {
           <SplitHead
             title="A Facility Built for Making"
             text="Spaces designed for hands-on learning and everyday digital needs."
-            action={{ href: "/contact", label: "Plan a Visit" }}
+            action={{ href: "/contact#visit", label: "Plan a Visit" }}
           />
           <ImageTiles
             image="/images/placeholder/3d-printers-workshop.jpg"
             alt="3D printers and equipment in a workshop"
             tiles={[
-              { title: "Training Labs", text: "Benches and equipment for electronics, IoT and telecom practice.", Icon: Wrench, tone: "blue" },
-              { title: "Workstations", text: "Computers for programming, design and digital skills.", Icon: Monitor },
+              { title: "Computer Labs", text: "Workstations for programming, AI projects and cybersecurity exercises.", Icon: Monitor, tone: "blue" },
+              { title: "Training Labs", text: "Benches and equipment for electronics, IoT and telecom practice.", Icon: Wrench },
               { title: "Digital Hub", text: "Printing, internet and digital services for everyone.", Icon: Building2 },
               { title: "Tech Boutique", text: "Accessories, devices and kits for learners.", Icon: ShoppingBag, tone: "accent" },
             ]}

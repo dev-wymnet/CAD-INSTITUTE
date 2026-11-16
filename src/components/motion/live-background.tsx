@@ -21,8 +21,8 @@ import { cn } from "@/lib/utils";
 
 type Effect = { load: ComponentType<Record<string, unknown>>; props: Record<string, unknown>; webgl: boolean };
 
-const accent = "#3ddcff";
-const violet = "#7970ff";
+const accent = "#2dd4bf";
+const violet = "#4f8cff";
 
 const effects = {
   rays: {
@@ -37,7 +37,7 @@ const effects = {
   },
   dots: {
     load: dynamic(() => import("@/components/reactbits/DotGrid"), { ssr: false }),
-    props: { dotSize: 4, gap: 28, baseColor: "#26383d", activeColor: accent, proximity: 140, shockRadius: 220, shockStrength: 4, resistance: 750, returnDuration: 1.5 },
+    props: { dotSize: 4, gap: 28, baseColor: "#2a4366", activeColor: accent, proximity: 140, shockRadius: 220, shockStrength: 4, resistance: 750, returnDuration: 1.5 },
     webgl: false,
   },
   aurora: {

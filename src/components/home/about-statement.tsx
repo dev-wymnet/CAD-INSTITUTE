@@ -13,9 +13,10 @@ export function AboutStatement() {
           </p>
           <div {...reveal(100)}>
             <ScrollCharReveal className="about__statement">
-              At CAD Institute, we believe technology is learned by building it. We are a practical technology and
-              skills institution, training people to install, configure and troubleshoot the systems the future runs on,
-              from telecom networks and smart buildings to robots and connected devices.
+              At CAD Institute, academic qualifications, practical technology skills and career preparation come
+              together. Study for the National Diploma in Computer Science, add professional certificates in artificial
+              intelligence and cybersecurity, and learn by building, from software and networks to robots and connected
+              devices.
             </ScrollCharReveal>
           </div>
         </div>

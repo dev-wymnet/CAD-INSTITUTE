@@ -103,7 +103,7 @@
   }
   /* readable over the moving circuit board behind them */
   .hero__buttons .btn-ghost {
-    background: rgb(22 30 31 / 0.9);
+    background: rgb(20 34 58 / 0.9);
   }
   .hero__hub {
     display: inline-flex;
@@ -1259,11 +1259,11 @@
     position: relative;
     display: block;
     overflow: hidden;
-    border-top: 1px solid rgb(8 13 13 / 0.1);
+    border-top: 1px solid rgb(10 23 48 / 0.1);
     padding-block: 30px;
   }
   .corp-row:last-child {
-    border-bottom: 1px solid rgb(8 13 13 / 0.1);
+    border-bottom: 1px solid rgb(10 23 48 / 0.1);
   }
   .corp-row__bg {
     position: absolute;
@@ -1598,7 +1598,7 @@
   }
   .path-card--2 .path-card__avatar,
   .path-card--4 .path-card__avatar {
-    background: rgb(8 13 13 / 0.08);
+    background: rgb(10 23 48 / 0.08);
   }
   .path-card__avatar svg {
     width: 26px;
@@ -1617,7 +1617,7 @@
     color: #d8d5ff;
   }
   .path-card--4 .path-card__role {
-    color: rgb(8 13 13 / 0.65);
+    color: rgb(10 23 48 / 0.65);
   }
   @media (max-width: 991px) {
     .paths__title {

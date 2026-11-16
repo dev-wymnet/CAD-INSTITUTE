@@ -138,7 +138,7 @@
     height: 52px;
     margin-bottom: 10px;
     border-radius: var(--r-m);
-    background: rgb(61 220 255 / 0.1);
+    background: rgb(45 212 191 / 0.1);
     color: var(--c-accent);
   }
   .sgrid__icon svg {
@@ -448,7 +448,7 @@
     gap: 28px;
     min-height: 220px;
     overflow: hidden;
-    border: 1px solid #1f2a2b;
+    border: 1px solid #1f3150;
     border-radius: var(--r-xl);
     background: var(--c-dark-field);
     padding: 24px;
@@ -482,7 +482,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to top, rgb(8 13 13 / 0.94) 12%, rgb(8 13 13 / 0.4) 60%, rgb(8 13 13 / 0.2));
+    background: linear-gradient(to top, rgb(10 23 48 / 0.94) 12%, rgb(10 23 48 / 0.4) 60%, rgb(10 23 48 / 0.2));
   }
   .bento__head {
     display: flex;
@@ -504,7 +504,7 @@
     width: 46px;
     height: 46px;
     border-radius: var(--r-m);
-    background: rgb(61 220 255 / 0.1);
+    background: rgb(45 212 191 / 0.1);
     color: var(--c-accent);
   }
   .bento__icon svg {

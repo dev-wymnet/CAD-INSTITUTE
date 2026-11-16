@@ -45,7 +45,7 @@ export default function AdmissionsPage() {
       <DarkBand kicker="Ways to Enquire" title="Pick the Form That Fits" text="Each form goes straight to the right team, and none of them take payment.">
         <FlowingMenu
           items={[
-            { title: "Skills Programme Application", meta: "IoT · Telecoms · Robotics", href: "/apply", image: "/images/placeholder/cad-design-workstation.jpg" },
+            { title: "Programme Application", meta: "ND · Certificates · Skills programmes", href: "/apply", image: "/images/placeholder/cad-design-workstation.jpg" },
             { title: "Bootcamp Registration", meta: "33 short courses · 5 tracks", href: "/register", image: "/images/placeholder/arduino-breadboard.jpg" },
             { title: "Corporate Training Request", meta: "Teams & institutions", href: "/corporate-training#request", image: "/images/placeholder/boardroom-meeting.jpg" },
             { title: "General Enquiry", meta: "Anything else", href: "/contact", image: "/images/placeholder/woman-laptop-ankara.jpg" },

@@ -116,10 +116,10 @@ export default async function BootcampPage({ params }: { params: Promise<{ slug:
 
               <div className="price-sticky" {...reveal(120)}>
                 <BorderGlow
-                  backgroundColor="#111616"
+                  backgroundColor="#12233f"
                   borderRadius={20}
-                  glowColor="190 100 62"
-                  colors={["#3ddcff", "#7970ff", "#3ddcff"]}
+                  glowColor="172 66 50"
+                  colors={["#2dd4bf", "#4f8cff", "#2dd4bf"]}
                   glowRadius={36}
                   edgeSensitivity={26}
                 >

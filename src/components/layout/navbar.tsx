@@ -3,15 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarCheck } from "lucide-react";
+import { GraduationCap, LogIn } from "lucide-react";
 import { mainNav as fallbackNav } from "@/content/navigation";
+import { ENQUIRE_HREF } from "@/content/site";
 import type { NavItem } from "@/lib/types";
 import { RollText } from "@/components/ui/roll-text";
 import { ButtonLink } from "@/components/ui/button";
 import { ChevronIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-export function Navbar({ nav: mainNav = fallbackNav }: { nav?: NavItem[] }) {
+/**
+ * Go-live brief §11 and §12: a prominent "Enquire Now" button, and a clearly
+ * labelled "Student Login" for the CAD learning portal once its link is set
+ * in the dashboard (Settings → Student Login).
+ */
+export function Navbar({ nav: mainNav = fallbackNav, portalUrl = null }: { nav?: NavItem[]; portalUrl?: string | null }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -109,12 +115,19 @@ export function Navbar({ nav: mainNav = fallbackNav }: { nav?: NavItem[] }) {
           </div>
 
           <div className="nav__right">
-            <Link href="/register" className="nav__register">
-              <CalendarCheck aria-hidden="true" strokeWidth={1.6} />
-              Register for a Bootcamp
-            </Link>
-            <ButtonLink href="/apply" variant="light" className="nav__apply">
-              Apply Now
+            {portalUrl ? (
+              <a href={portalUrl} className="nav__register" rel="noopener">
+                <LogIn aria-hidden="true" strokeWidth={1.6} />
+                Student Login
+              </a>
+            ) : (
+              <Link href="/apply" className="nav__register">
+                <GraduationCap aria-hidden="true" strokeWidth={1.6} />
+                Apply Now
+              </Link>
+            )}
+            <ButtonLink href={ENQUIRE_HREF} variant="light" className="nav__apply">
+              Enquire Now
             </ButtonLink>
             <button
               type="button"
@@ -188,12 +201,18 @@ export function Navbar({ nav: mainNav = fallbackNav }: { nav?: NavItem[] }) {
                 })}
               </ul>
               <div className="nav__mobile-ctas">
-                <ButtonLink href="/register" variant="dark" block onClick={close}>
-                  Register for a Bootcamp
+                <ButtonLink href={ENQUIRE_HREF} variant="accent" block onClick={close}>
+                  Enquire Now
                 </ButtonLink>
-                <ButtonLink href="/apply" variant="accent" block onClick={close}>
+                <ButtonLink href="/apply" variant="dark" block onClick={close}>
                   Apply Now
                 </ButtonLink>
+                {portalUrl && (
+                  <a href={portalUrl} className="nav__mobile-login" rel="noopener" onClick={close}>
+                    <LogIn aria-hidden="true" strokeWidth={1.6} />
+                    Student Login
+                  </a>
+                )}
               </div>
             </nav>
           </div>

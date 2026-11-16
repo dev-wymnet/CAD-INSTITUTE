@@ -14,10 +14,21 @@ export type Accreditation = {
   nsqLevel?: string | null;
   awardingBody?: string | null;
   qualityAssuranceBody?: string | null;
+  /**
+   * The ND's proposed accreditation sentence (e.g. "NBTE-accredited through our
+   * partner institution"). Shown only once management authorises it.
+   */
+  wording?: string | null;
 };
 
 /** The three launch programme areas; management can add more in the dashboard. */
 export type TechAreaSlug = "smart-infrastructure-iot" | "telecommunications-networks" | "robotics-embedded-systems";
+
+/**
+ * What kind of qualification a programme leads to. The ND and the professional
+ * certificates are always shown apart, and certificates never carry NBTE wording.
+ */
+export type QualificationType = "skills" | "nd" | "professional_certificate";
 
 export type Programme = {
   slug: string;
@@ -30,6 +41,12 @@ export type Programme = {
   proposedQualificationFocus: string | null;
   topics: string[];
   accreditation: Accreditation;
+  /** Defaults to "skills" (the original programme areas). */
+  qualificationType?: QualificationType;
+  /** e.g. "Full-time, on campus"; empty until management confirms it. */
+  deliveryFormat?: string | null;
+  /** Fees as management wants them shown, e.g. "₦… per session"; empty until confirmed. */
+  fees?: string | null;
   duration?: string | null;
   admissionRequirements?: string | null;
   assessment?: string | null;
@@ -119,6 +136,8 @@ export type Instructor = {
   title?: string | null;
   bio?: string | null;
   photo?: string | null;
+  qualifications?: string | null;
+  expertise?: string[];
 };
 
 export type PostKind = "news" | "event" | "announcement";
@@ -135,7 +154,7 @@ export type Post = {
   publishedAt: string;
 };
 
-export type ProjectCategory = "robots" | "smart-home" | "iot" | "telecom" | "embedded";
+export type ProjectCategory = "robots" | "smart-home" | "iot" | "telecom" | "embedded" | "software" | "ai" | "cybersecurity";
 
 /** A student project story (brief §13): Problem → Design → Build → Test → Final Project. */
 export type Project = {
@@ -181,6 +200,10 @@ export type SiteSettings = {
   };
   /** Site-wide message from the dashboard (Settings → Announcement), when switched on. */
   announcement: { text: string; link: string | null } | null;
+  /** The CAD learning portal (Control 53); the Student Login button shows only when set. */
+  portalUrl: string | null;
+  /** Authentic photos of the classrooms and facilities (Visit CAD Institute). */
+  facilityPhotos: string[];
 };
 
 export type NavLink = { label: string; href: string; note?: string };

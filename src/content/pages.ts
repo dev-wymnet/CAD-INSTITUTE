@@ -3,10 +3,33 @@ import type { BootcampCategorySlug, TechAreaSlug } from "@/lib/types";
 // Supporting copy for inner pages. Kept factual: nothing here states fees,
 // dates, accreditation or outcomes that management hasn't confirmed.
 
-export const programmeDetail: Record<
-  TechAreaSlug,
-  { overview: string; approach: string; secondImage: string; bootcampTrack: BootcampCategorySlug }
-> = {
+type ProgrammeDetail = { overview: string; approach: string; secondImage: string; bootcampTrack: BootcampCategorySlug | null };
+
+export const programmeDetail: Record<TechAreaSlug | "nd-computer-science" | "professional-certificate-cybersecurity" | "professional-certificate-artificial-intelligence", ProgrammeDetail> = {
+  "nd-computer-science": {
+    overview:
+      "The National Diploma (ND) in Computer Science gives learners a recognised academic foundation in computing. Learners study how computer systems, software and networks work, then put that knowledge into practice in the lab by writing programs, building applications and working with databases and networks.",
+    approach:
+      "Lectures are paired with practical lab sessions. Learners write and test code, build working applications and complete a supervised project, so they finish with both the qualification and evidence of what they can do.",
+    secondImage: "/images/placeholder/student-laptop.jpg",
+    bootcampTrack: null,
+  },
+  "professional-certificate-cybersecurity": {
+    overview:
+      "This professional certificate builds practical cybersecurity skills alongside or after the ND. Learners study common threats and how organisations defend against them, then practise securing systems and networks in guided exercises.",
+    approach:
+      "Every topic ends in a practical exercise: configuring systems securely, spotting weaknesses and responding to simulated incidents, always within safe, ethical lab conditions.",
+    secondImage: "/images/placeholder/rack-cabling.jpg",
+    bootcampTrack: null,
+  },
+  "professional-certificate-artificial-intelligence": {
+    overview:
+      "This professional certificate introduces the ideas behind artificial intelligence and how it is used today. Learners work with data, explore machine learning and use modern AI tools to build small, practical AI projects.",
+    approach:
+      "Learning is project-led: learners prepare data, try out models and AI tools, and finish with a working AI project they can demonstrate and explain.",
+    secondImage: "/images/placeholder/code-laptop.jpg",
+    bootcampTrack: null,
+  },
   "smart-infrastructure-iot": {
     overview:
       "This programme develops the practical skills to plan, install, connect and maintain smart devices and home-automation systems. Learners work with sensors, actuators and controllers in the lab, then configure and troubleshoot complete systems for homes and buildings, with safe working practice throughout.",
@@ -103,8 +126,12 @@ export type Faq = { q: string; a: string };
 
 export const programmeFaqs: Faq[] = [
   {
+    q: "What is the difference between the ND and the professional certificates?",
+    a: "The National Diploma (ND) in Computer Science is a diploma programme offered through our partner institution. The professional certificates in Cybersecurity and Artificial Intelligence are separate, additional certificates available through our partner institution in Canada. Our admissions team will confirm the awarding institution for each qualification.",
+  },
+  {
     q: "Who are the programmes for?",
-    a: "School leavers, career changers and working technicians who want practical, hands-on technology skills in smart infrastructure, telecommunications or robotics.",
+    a: "School leavers, career changers and working professionals who want a recognised foundation in computer science, practical skills in artificial intelligence and cybersecurity, or hands-on training in smart infrastructure, telecommunications or robotics.",
   },
   {
     q: "What qualification will I receive?",
@@ -120,7 +147,7 @@ export const programmeFaqs: Faq[] = [
   },
   {
     q: "Is the training practical?",
-    a: "Yes. Programmes are built around lab sessions, real equipment and projects that follow a Problem, Design, Build, Test and Final Project structure.",
+    a: "Yes. Alongside the theory, learners build applications, work on AI projects, complete cybersecurity exercises and use real equipment in the lab, with projects that follow a Problem, Design, Build, Test and Final Project structure.",
   },
 ];
 

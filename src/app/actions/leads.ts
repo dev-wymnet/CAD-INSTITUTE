@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { supabasePublic } from "@/lib/supabase/public";
-import { enquiryInterests, submittedValues, type EnquiryInterest, type EnquiryState, type FormValues } from "@/lib/enquiry";
+import { submittedValues, type EnquiryInterest, type EnquiryState, type FormValues } from "@/lib/enquiry";
 
 // Every form lands in the same `enquiries` table (one inbox in the dashboard);
 // form-specific answers go in the `details` JSON column.
@@ -135,24 +135,4 @@ export async function submitCorporate(_prev: EnquiryState, fd: FormData): Promis
   }
   const { organisation, sector, role, participants, location, timeline, ...base } = parsed.data;
   return save("corporate", "corporate-training", base, { organisation, sector, role, areas, participants, location, timeline }, "Thank you! Your request has been received. Our team will contact you to scope your training.", values);
-}
-
-/** General contact form. */
-export async function submitContact(_prev: EnquiryState, fd: FormData): Promise<EnquiryState> {
-  if (honeypot(fd)) return { status: "success", message: "Thank you! We'll be in touch shortly." };
-  const values = submittedValues(fd);
-  const topics = Object.keys(enquiryInterests) as [EnquiryInterest, ...EnquiryInterest[]];
-  const parsed = z
-    .object({
-      fullName,
-      phone,
-      email,
-      topic: z.enum(topics, { error: "Please choose what your message is about" }),
-      message: required("Please enter a message", 2000),
-      consent,
-    })
-    .safeParse(Object.fromEntries(["fullName", "phone", "email", "topic", "message", "consent"].map((k) => [k, get(fd, k)])));
-  if (!parsed.success) return errorsOf(parsed.error, values);
-  const { topic, ...base } = parsed.data;
-  return save(topic, "contact", base, {}, "Thank you! Your message has been received and our team will reply shortly.", values);
 }

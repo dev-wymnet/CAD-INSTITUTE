@@ -39,26 +39,35 @@ export async function Testimonials({ title = "What Learners Say" }: { title?: st
   );
 }
 
-export async function Instructors() {
+/** Go-live brief §7: photos, qualifications and areas of expertise, published once management approves them. */
+export async function Instructors({ className = "py-[var(--g-6xl)]" }: { className?: string }) {
   const items = await getInstructors();
   if (!items.length) return null;
   return (
-    <section className="py-[var(--g-6xl)]">
+    <section className={className} id="instructors">
       <div className="container-site">
-        <SplitHead title="Our Instructors" text="Practitioners who teach on real equipment and guide every project." />
+        <SplitHead title="Meet the Instructors" text="Qualified practitioners who teach the theory, guide the practicals and support every project." />
         <div className="team">
           {items.map((p, i) => (
             <article key={p.id} className="team__card" {...reveal((i % 4) * 90)}>
               <div className="team__photo">
                 {p.photo ? (
-                  <Image src={p.photo} alt="" fill sizes="(min-width: 992px) 320px, 50vw" className="photo" />
+                  <Image src={p.photo} alt={`Photo of ${p.name}`} fill sizes="(min-width: 992px) 320px, 50vw" className="photo" />
                 ) : (
                   <span aria-hidden="true">{p.name.charAt(0)}</span>
                 )}
               </div>
               <h3 className="team__name">{p.name}</h3>
               {p.title && <p className="team__title">{p.title}</p>}
+              {p.qualifications && <p className="team__quals">{p.qualifications}</p>}
               {p.bio && <p className="team__bio">{p.bio}</p>}
+              {p.expertise && p.expertise.length > 0 && (
+                <ul className="team__tags" aria-label={`${p.name}'s areas of expertise`}>
+                  {p.expertise.map((e) => (
+                    <li key={e}>{e}</li>
+                  ))}
+                </ul>
+              )}
             </article>
           ))}
         </div>

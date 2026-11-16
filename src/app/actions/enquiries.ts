@@ -2,9 +2,22 @@
 
 import { z } from "zod";
 import { supabasePublic } from "@/lib/supabase/public";
-import { enquiryInterests, submittedValues, type EnquiryInterest, type EnquiryState } from "@/lib/enquiry";
+import { enquiryInterests, PROGRAMME_INTEREST, submittedValues, type EnquiryInterest, type EnquiryState } from "@/lib/enquiry";
 
 const interestKeys = Object.keys(enquiryInterests) as [EnquiryInterest, ...EnquiryInterest[]];
+
+// An enquiry type, or "programme:<title>" for a named programme (saved as a programme enquiry).
+const interest = z.union(
+  [
+    z.enum(interestKeys),
+    z
+      .string()
+      .trim()
+      .startsWith(PROGRAMME_INTEREST)
+      .refine((v) => v.length > PROGRAMME_INTEREST.length && v.length <= PROGRAMME_INTEREST.length + 160),
+  ],
+  { error: "Please choose what you'd like details about" },
+);
 
 const schema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name").max(120),
@@ -15,7 +28,7 @@ const schema = z.object({
     .max(30)
     .regex(/^[+\d\s()-]+$/, "Use digits, spaces and + only"),
   email: z.union([z.literal(""), z.email("Please enter a valid email address")]),
-  interest: z.enum(interestKeys, { error: "Please choose what you're interested in" }),
+  interest,
   message: z.string().trim().max(2000),
   consent: z.literal("on", { error: "Please agree so we can contact you" }),
 });
@@ -53,13 +66,16 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
   }
 
   const d = parsed.data;
+  const programme = d.interest.startsWith(PROGRAMME_INTEREST) ? d.interest.slice(PROGRAMME_INTEREST.length) : null;
+  const source = formData.get("source") === "contact" ? "contact" : "homepage";
   const { error } = await supabase.from("enquiries").insert({
-    type: d.interest,
+    type: programme ? "nsq_programme" : d.interest,
     full_name: d.fullName,
     phone: d.phone,
     email: d.email || null,
     message: d.message || null,
-    source: "homepage",
+    details: programme ? { programme } : {},
+    source,
     consent: true,
   });
 
@@ -67,5 +83,5 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     console.error("enquiry insert failed", error.message);
     return { status: "error", message: "Sorry, we couldn't send your enquiry. Please try again or contact us on WhatsApp.", values };
   }
-  return { status: "success", message: "Thank you! Your enquiry has been received and our team will contact you shortly." };
+  return { status: "success", message: "Thank you! Your request has been received and our admissions team will send you the details shortly." };
 }

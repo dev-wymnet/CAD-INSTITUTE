@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail, MapPin, MessageCircle, Phone, Store } from "lucide-react";
+import { GraduationCap, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { whatsappLink } from "@/content/site";
-import { getSiteSettings } from "@/lib/data";
+import { getProgrammes, getSiteSettings } from "@/lib/data";
+import { PROGRAMME_INTEREST, programmeGroup } from "@/lib/enquiry";
 import { InnerHero } from "@/components/sections/inner-hero";
-import { ContactForm } from "@/components/forms/lead-forms";
+import { EnquiryForm, type ProgrammeChoice } from "@/components/forms/enquiry-form";
+import { VisitCad } from "@/components/sections/visit-cad";
 import { ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
 import { CtaRibbons } from "@/components/home/cta-ribbons";
@@ -12,20 +14,22 @@ import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact CAD Institute of Technology about programmes, bootcamps, corporate training or the CAD Digital Hub.",
+  description:
+    "Request programme details or contact CAD Institute of Technology in Abuja about the ND in Computer Science, professional certificates, bootcamps, corporate training or the CAD Digital Hub.",
 };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
-  const { contact: c } = await getSiteSettings();
+  const [{ contact: c }, all] = await Promise.all([getSiteSettings(), getProgrammes()]);
+  const programmes: (ProgrammeChoice & { slug: string })[] = all.map((p) => ({ slug: p.slug, title: p.title, group: programmeGroup(p.qualificationType) }));
   const cards = [
     {
       Icon: MessageCircle,
-      title: "Talk to Admissions",
-      text: "Questions about programmes, bootcamps or applying? Send us a message and we'll reply.",
+      title: "Request Programme Details",
+      text: "Ask about the ND, the professional certificates, a programme or a bootcamp and we'll send you the details.",
       href: "#message",
-      label: "Send a Message",
+      label: "Enquire Now",
     },
     {
       Icon: WhatsAppIcon,
@@ -35,11 +39,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
       label: "Open WhatsApp",
     },
     {
-      Icon: Store,
-      title: "Visit the Hub",
-      text: "Walk in for digital services, accessories and learning kits at the CAD Digital Hub.",
-      href: "/digital-hub",
-      label: "Hub Services",
+      Icon: GraduationCap,
+      title: "Visit CAD Institute",
+      text: "See our classrooms and facilities in Abuja and talk to the admissions team in person.",
+      href: "#visit",
+      label: "Plan a Visit",
     },
   ];
   const contacts = [
@@ -59,7 +63,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         details="Talk to us about programmes, bootcamps, corporate training or the Digital Hub."
         actions={
           <>
-            <ButtonLink href="#message">Send a Message</ButtonLink>
+            <ButtonLink href="#message">Enquire Now</ButtonLink>
             <a href={whatsappLink("Hello CAD Institute, I have a question.", c.whatsapp)} className="btn-ghost">
               <WhatsAppIcon />
               WhatsApp Us
@@ -89,18 +93,18 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         <div className="container-site">
           <div className="head-center">
             <span className="kicker" {...reveal()}>
-              Get in Touch
+              Enquire Now
             </span>
             <h2 className="enq__title" {...reveal(100)}>
-              How Can We Help You?
+              Request Programme Details
             </h2>
             <p className="enq__details" {...reveal(200)}>
-              Share your question and the right person on our team will get back to you.
+              Tell us what you&apos;d like details about and the right person on our team will get back to you.
             </p>
           </div>
           <div className="enq__wrap" {...reveal(150)}>
-            <Suspense fallback={<ContactForm />}>
-              <ContactWithParam searchParams={searchParams} />
+            <Suspense fallback={<EnquiryForm programmes={programmes} source="contact" />}>
+              <EnquiryWithParam searchParams={searchParams} programmes={programmes} />
             </Suspense>
           </div>
           <ul className="enq__contacts" {...reveal()}>
@@ -119,13 +123,16 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         </div>
       </section>
 
+      <VisitCad className="pt-[var(--g-6xl)] pb-[var(--g-6xl)]" />
       <CtaRibbons />
     </>
   );
 }
 
-/** Preselects the topic when arriving from another page (?topic=career_support). */
-async function ContactWithParam({ searchParams }: { searchParams: SearchParams }) {
-  const { topic } = await searchParams;
-  return <ContactForm defaultTopic={typeof topic === "string" ? topic : ""} />;
+/** Preselects the choice when arriving from another page (?topic=career_support or ?programme=<slug>). */
+async function EnquiryWithParam({ searchParams, programmes }: { searchParams: SearchParams; programmes: (ProgrammeChoice & { slug: string })[] }) {
+  const { topic, programme } = await searchParams;
+  const named = programmes.find((p) => p.slug === programme);
+  const defaultInterest = named ? PROGRAMME_INTEREST + named.title : typeof topic === "string" ? topic : "";
+  return <EnquiryForm programmes={programmes} defaultInterest={defaultInterest} source="contact" />;
 }

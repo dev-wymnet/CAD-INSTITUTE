@@ -15,7 +15,7 @@ import { pointAt, rng, routeTraces, type Trace } from "@/lib/circuit";
  * - reduced motion or Data Saver: the board with a few lit signals, standing still
  */
 
-const ACCENT = [61, 220, 255] as const;
+const ACCENT = [45, 212, 191] as const;
 const rgba = (a: number) => `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${a})`;
 
 type Pulse = { trace: Trace; pos: number; speed: number; trail: number; wait: number; bright: boolean };
@@ -107,7 +107,7 @@ export function CircuitSignals({ className }: { className?: string }) {
       board.stroke();
       board.lineWidth = 1.2;
       board.strokeStyle = rgba(0.45);
-      board.fillStyle = "#0b1111";
+      board.fillStyle = "#0a1730";
       for (const t of traces) {
         for (const [x, y] of [t.pts[0], t.pts[t.pts.length - 1]]) {
           board.beginPath();

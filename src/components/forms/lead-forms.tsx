@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { submitApplication, submitContact, submitCorporate, submitRegistration } from "@/app/actions/leads";
-import { enquiryInterests, type EnquiryState } from "@/lib/enquiry";
+import { submitApplication, submitCorporate, submitRegistration } from "@/app/actions/leads";
+import { type EnquiryState } from "@/lib/enquiry";
 import {
   educationOptions,
   formatOptions,
@@ -176,32 +176,6 @@ export function CorporateForm({ sectors, areas }: { sectors: string[]; areas: st
       <FormAlert state={state} />
       </FormIds>
       <Submit pending={pending} label="Request Corporate Training" />
-    </form>
-  );
-}
-
-/** General contact form; `defaultTopic` comes from ?topic=. */
-export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
-  const { state, pending, formAction, formRef, formKey, e, v } = useLeadForm(submitContact);
-  if (state.status === "success") return <FormDone message={state.message} />;
-  const topics = Object.entries(enquiryInterests).map(([value, label]) => ({ value, label }));
-  const initialTopic = topics.some((t) => t.value === defaultTopic) ? defaultTopic : "";
-  return (
-    <form key={formKey} ref={formRef} action={formAction} noValidate className="enq__form">
-      <FormIds>
-      <div className="enq__fields">
-        <Contacts e={e} v={v} />
-        <Row>
-          <TextField id="f-email" name="email" type="email" label="Email Address (optional)" autoComplete="email" placeholder="Type your email" error={e("email")} defaultValue={v("email")} />
-          <SelectField id="f-topic" name="topic" label="Your Message Is About" options={topics} defaultValue={v("topic") ?? initialTopic} error={e("topic")} />
-        </Row>
-        <TextAreaField id="f-message" name="message" label="Message" placeholder="How can we help?" error={e("message")} defaultValue={v("message")} />
-        <Honeypot />
-        <Consent error={e("consent")} defaultChecked={v("consent") === "on"} />
-      </div>
-      <FormAlert state={state} />
-      </FormIds>
-      <Submit pending={pending} label="Send Message" />
     </form>
   );
 }

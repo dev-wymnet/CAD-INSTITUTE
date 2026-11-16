@@ -12,7 +12,10 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { programmes } from "@/content/programmes";
+// The ND and professional certificates are added by the go-live migration
+// (20261116000000_go_live.sql), which also creates their qualification
+// columns, so the original seed covers the skills programmes only.
+import { skillsProgrammes as programmes } from "@/content/programmes";
 import { admissionsFaqs, bootcampFaqs, corporateFaqs, hubFaqs, programmeDetail, programmeFaqs } from "@/content/pages";
 import { bootcampCategories, bootcamps } from "@/content/bootcamps";
 import { hubServices, productCategories } from "@/content/offerings";

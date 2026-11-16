@@ -6,6 +6,9 @@ import { shortDate } from "./format";
 export const postKindLabel: Record<PostKind, string> = { news: "News", event: "Event", announcement: "Announcement" };
 
 export const projectCategoryLabel: Record<ProjectCategory, string> = {
+  software: "Apps & Software",
+  ai: "AI Projects",
+  cybersecurity: "Cybersecurity Exercises",
   robots: "Student Robots",
   "smart-home": "Smart-Home Projects",
   iot: "IoT Devices",

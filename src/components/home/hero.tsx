@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { CalendarDays, Cpu, GraduationCap } from "lucide-react";
-import { site } from "@/content/site";
+import { Cpu, GraduationCap, MessageCircle } from "lucide-react";
+import { ENQUIRE_HREF, site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Odometer } from "@/components/ui/odometer";
 import { Marquee } from "@/components/ui/marquee";
@@ -35,9 +35,9 @@ export function Hero({ stats }: { stats: HeroStats }) {
 
           <div className="hero__buttons" {...reveal(300)}>
             <ButtonLink href="/programmes">Explore Programmes</ButtonLink>
-            <Link href="/bootcamps" className="btn-ghost">
-              <CalendarDays aria-hidden="true" strokeWidth={1.8} />
-              View Bootcamps
+            <Link href={ENQUIRE_HREF} className="btn-ghost">
+              <MessageCircle aria-hidden="true" strokeWidth={1.8} />
+              Enquire Now
             </Link>
             <Link href="/apply" className="btn-ghost">
               <GraduationCap aria-hidden="true" strokeWidth={1.8} />
@@ -72,8 +72,8 @@ function cards(stats: HeroStats, eager: boolean): ReactNode[] {
   return [
     <div key="photo" className="hc hc--wide hc-photo" {...r(0)}>
       <Image
-        src="/images/placeholder/hands-soldering.jpg"
-        alt="Hands soldering components onto a circuit board"
+        src="/images/placeholder/young-man-laptop.jpg"
+        alt="A learner working on a laptop"
         fill
         sizes="325px"
         className="photo"
@@ -93,7 +93,7 @@ function cards(stats: HeroStats, eager: boolean): ReactNode[] {
     </div>,
 
     <div key="chart" className="hc hc-glass hc-chart" {...r(3)}>
-      <p className="hc-glass__text">From Sensors to Networks</p>
+      <p className="hc-glass__text">From Code to Secure Systems</p>
       <div className="hc-chart__bars" {...inView}>
         {[38, 22, 100, 46].map((h, i) => (
           <span
@@ -107,9 +107,9 @@ function cards(stats: HeroStats, eager: boolean): ReactNode[] {
 
     <div key="areas" className="hc hc--wide hc-location" {...r(4)}>
       <Odometer value={stats.areas} className="hc-odo" />
-      <p className="hc-location__text">Technology areas, one practical institute</p>
+      <p className="hc-location__text">Qualifications and programmes, one practical institute</p>
       <ul className="mark-list hc-location__tags">
-        {["IoT", "Telecom", "Robotics"].map((t) => (
+        {["Computer Science", "AI", "Cybersecurity"].map((t) => (
           <li key={t}>{t}</li>
         ))}
       </ul>

@@ -1,16 +1,16 @@
 import {
+  AppWindow,
   Bot,
-  Cable,
-  ChartColumn,
+  BrainCircuit,
   CircuitBoard,
+  Code,
   Cpu,
+  Database,
   House,
   Network,
-  Radar,
   Router,
   ShieldCheck,
   Sparkles,
-  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import { Marquee } from "@/components/ui/marquee";
@@ -18,17 +18,17 @@ import { reveal } from "@/lib/reveal";
 
 // Icon + name pairs stand in for the reference's logo strip (no third-party logos).
 const items: { label: string; Icon: LucideIcon }[] = [
-  { label: "Microcontrollers", Icon: Cpu },
-  { label: "Sensors & Actuators", Icon: Radar },
-  { label: "Fibre Optics", Icon: Cable },
-  { label: "Structured Cabling", Icon: Network },
-  { label: "Routers & Switches", Icon: Router },
-  { label: "Home Automation", Icon: House },
-  { label: "Embedded Systems", Icon: CircuitBoard },
-  { label: "Smart Security", Icon: ShieldCheck },
+  { label: "Programming", Icon: Code },
+  { label: "App Development", Icon: AppWindow },
+  { label: "Databases", Icon: Database },
+  { label: "Machine Learning", Icon: BrainCircuit },
   { label: "Generative AI", Icon: Sparkles },
-  { label: "Workflow Automation", Icon: Workflow },
-  { label: "Power BI", Icon: ChartColumn },
+  { label: "Cybersecurity", Icon: ShieldCheck },
+  { label: "Networking", Icon: Network },
+  { label: "Routers & Switches", Icon: Router },
+  { label: "Microcontrollers", Icon: Cpu },
+  { label: "Embedded Systems", Icon: CircuitBoard },
+  { label: "Home Automation", Icon: House },
   { label: "Robotics", Icon: Bot },
 ];
 

@@ -190,7 +190,7 @@ export function Watermark({ text }: { text: string }) {
       <defs>
         <linearGradient id={`wm-${text}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" />
-          <stop offset="1" stopColor="#03100f" stopOpacity="0" />
+          <stop offset="1" stopColor="#06122a" stopOpacity="0" />
         </linearGradient>
       </defs>
       <text

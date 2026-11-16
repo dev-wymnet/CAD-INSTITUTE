@@ -16,7 +16,7 @@ export type BentoItem = { label: string; title: string; text: string; icon?: Rea
 
 export default function MagicBento({
   items,
-  glowColor = "61, 220, 255",
+  glowColor = "45, 212, 191",
   particleCount = 10,
   spotlightRadius = 320,
 }: {

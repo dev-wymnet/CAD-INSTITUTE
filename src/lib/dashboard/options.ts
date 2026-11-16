@@ -25,6 +25,12 @@ export const accreditationOptions = opts([
   ["approved", "Approved (needs evidence + approved title)"],
 ]);
 
+export const qualificationTypeOptions = opts([
+  ["nd", "National Diploma (ND)"],
+  ["professional_certificate", "Professional certificate"],
+  ["skills", "Skills programme"],
+]);
+
 export const hubGroupOptions = opts([
   ["connect", "Internet & workstations"],
   ["print", "Printing, copying & scanning"],
@@ -41,6 +47,9 @@ export const postKindOptions = opts([
 ]);
 
 export const projectCategoryOptions = opts([
+  ["software", "Apps & Software"],
+  ["ai", "AI Projects"],
+  ["cybersecurity", "Cybersecurity Exercises"],
   ["robots", "Student Robots"],
   ["smart-home", "Smart-Home Projects"],
   ["iot", "IoT Devices"],

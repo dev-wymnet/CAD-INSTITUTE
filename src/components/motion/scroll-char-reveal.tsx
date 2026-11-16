@@ -13,7 +13,7 @@ export function ScrollCharReveal({
   children,
   className,
   from = "rgb(0 0 0 / 0.3)",
-  to = "#080d0d",
+  to = "#0a1730",
   as: Tag = "h3",
 }: {
   children: ReactNode;

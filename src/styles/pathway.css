@@ -1,0 +1,309 @@
+@layer components {
+  /* ================================================================
+     LEARNING PATHWAY  (go-live brief §4: ND + professional certificates)
+     Dark band like .dband, cards like the programme price card.
+  ================================================================= */
+  .pathway {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-dark);
+    padding: var(--g-6xl) 0;
+    color: var(--c-white);
+  }
+  .pathway__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--g-l);
+  }
+  .pathway__grid--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .pathway__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-s);
+  }
+  .pathway__step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--c-light-gray);
+    font-size: var(--p-l);
+    line-height: var(--lh-l);
+    font-weight: 500;
+  }
+  .pathway__step span {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid color-mix(in oklab, var(--c-accent) 55%, transparent);
+    border-radius: var(--r-pill);
+    color: var(--c-accent);
+    font-size: var(--p-s);
+    font-weight: 600;
+  }
+  .pathway__plus {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-pill);
+    background: var(--c-accent-soft);
+    color: var(--c-accent);
+  }
+  .pathway__plus svg {
+    width: 26px;
+    height: 26px;
+  }
+  .pathway__note {
+    max-width: 720px;
+    margin: var(--g-xl) auto 0;
+    color: var(--c-light-gray);
+    text-align: center;
+  }
+
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: var(--r-xl);
+    background: var(--c-dark-field);
+    padding: var(--g-l);
+    transition: border-color 0.3s ease;
+  }
+  .pcard:hover,
+  .pcard:focus-within {
+    border-color: color-mix(in oklab, var(--c-accent) 45%, transparent);
+  }
+  .pcard--main {
+    background:
+      radial-gradient(110% 55% at 50% 118%, color-mix(in oklab, var(--c-accent) 45%, transparent), transparent 72%),
+      var(--c-dark-field);
+  }
+  .pcard__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 8px;
+    border-radius: var(--r-l);
+    aspect-ratio: 16 / 9;
+  }
+  .pcard__media img {
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .pcard__media:hover img {
+    transform: scale(1.05);
+  }
+  .pcard__type {
+    color: var(--c-accent);
+    font-size: var(--p-s);
+    line-height: var(--lh-l);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .pcard__title {
+    color: var(--c-white);
+    font-size: var(--h6);
+    line-height: var(--lh-m);
+    font-weight: 500;
+    letter-spacing: var(--ls-s);
+    transition: color 0.3s ease;
+  }
+  .pcard--main .pcard__title {
+    font-size: var(--h5);
+  }
+  .pcard__title:hover {
+    color: var(--c-accent);
+  }
+  .pcard__text {
+    color: var(--c-light-gray);
+  }
+  .pcard__facts {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .pcard__fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    padding-bottom: 8px;
+    color: var(--c-light-gray);
+  }
+  .pcard__fact dt {
+    flex: none;
+  }
+  .pcard__fact dd {
+    color: var(--c-white);
+    text-align: right;
+  }
+  .pcard__link {
+    margin-top: 6px;
+    color: var(--c-white);
+  }
+  @media (max-width: 991px) {
+    .pathway__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pathway__plus {
+      justify-self: center;
+    }
+  }
+
+  /* ================================================================
+     EXPLORE CAREER PATHS  (go-live brief §6) — rows reuse .awards
+  ================================================================= */
+  .careers__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--g-s);
+    margin-top: var(--g-xl);
+  }
+  .careers__note {
+    max-width: 620px;
+    color: var(--c-dark-gray);
+  }
+
+  /* ================================================================
+     VISIT CAD INSTITUTE  (go-live brief §8)
+  ================================================================= */
+  .visit {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--g-s);
+    margin-top: var(--g-3xl);
+  }
+  .visit__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--g-xl);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(110% 55% at 50% 118%, color-mix(in oklab, var(--c-accent) 40%, transparent), transparent 72%),
+      var(--c-dark-field);
+    padding: var(--g-l);
+    color: var(--c-white);
+  }
+  .visit__list {
+    display: grid;
+    gap: 18px;
+  }
+  .visit__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .visit__info .enq__contact-icon {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--c-accent);
+  }
+  .visit__info .enq__contact-label {
+    color: var(--c-light-gray);
+  }
+  .visit__info .enq__contact-value {
+    color: var(--c-white);
+  }
+  .visit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .visit__btn,
+  .visit__wa {
+    flex: 1 1 200px;
+    justify-content: center;
+  }
+  .visit__map {
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+    border-radius: var(--r-xl);
+    background: var(--c-light-field);
+  }
+  .visit__map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .visit__map-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    min-height: 380px;
+    padding: var(--g-l);
+    color: var(--c-dark-gray);
+    text-align: center;
+  }
+  .visit__map-empty svg {
+    width: 40px;
+    height: 40px;
+    color: var(--c-accent);
+  }
+  .visit__photos {
+    margin-top: var(--g-s);
+  }
+  @media (max-width: 991px) {
+    .visit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .visit__map,
+    .visit__map-empty {
+      min-height: 300px;
+    }
+  }
+
+  /* Privacy notice under the Request Programme Details form (go-live brief §11) */
+  .enq__privacy {
+    color: var(--c-dark-gray);
+    font-size: var(--p-s);
+    line-height: var(--lh-l);
+  }
+  .enq__privacy a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ================================================================
+     MEET THE INSTRUCTORS  (go-live brief §7) — additions to .team
+  ================================================================= */
+  .team__quals {
+    margin-top: 4px;
+    color: var(--c-dark-gray);
+    font-size: var(--p-s);
+    line-height: var(--lh-l);
+  }
+  .team__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .team__tags li {
+    border-radius: var(--r-pill);
+    background: var(--c-light-field);
+    padding: 4px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+}

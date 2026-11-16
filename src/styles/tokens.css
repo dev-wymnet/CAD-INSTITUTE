@@ -4,16 +4,16 @@
    Brand colour lives in --c-accent; change it here to re-brand.
 ------------------------------------------------------------------- */
 :root {
-  --c-dark: #080d0d;
-  --c-dark-field: #111616;
+  --c-dark: #0a1730;
+  --c-dark-field: #12233f;
   --c-light-field: #f1f1f1;
-  --c-dark-gray: #6f7781;
-  --c-light-gray: #899698;
+  --c-dark-gray: #66758c;
+  --c-light-gray: #8b99ad;
   --c-border: #dedede;
   --c-white: #ffffff;
-  --c-accent: #3ddcff;
-  --c-accent-soft: rgb(61 220 255 / 0.1);
-  --c-violet: #7970ff;
+  --c-accent: #2dd4bf;
+  --c-accent-soft: rgb(45 212 191 / 0.1);
+  --c-violet: #4f8cff;
   --c-signal: #ff5d2b;
 
   --h1: 100px;

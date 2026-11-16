@@ -21,19 +21,23 @@ const socials: { key: keyof SiteSettings["social"]; label: string; Icon: Compone
 ];
 
 export async function Footer() {
-  const { social } = await getSiteSettings();
+  const { social, portalUrl } = await getSiteSettings();
+  // Go-live brief §12: the learning portal, once its link is set in the dashboard.
+  const columns = footerNav.map((col) =>
+    portalUrl && col.title === "Institute" ? { ...col, links: [{ label: "Student Login", href: portalUrl }, ...col.links] } : col,
+  );
   return (
     <footer className="footer">
       <div className="container-site">
         <div className="footer__top">
           <div className="footer__left" {...reveal()}>
-            <h2 className="footer__title">Sign up for bootcamp updates.</h2>
+            <h2 className="footer__title">Sign up for course updates.</h2>
             <NewsletterForm />
             <p className="footer__note">No spam. Just useful updates.</p>
           </div>
 
           <div className="footer__right">
-            {footerNav.map((col, i) => (
+            {columns.map((col, i) => (
               <div key={col.title} className="footer__col" {...reveal(i * 80)}>
                 <p className="footer__col-title">{col.title}</p>
                 <ul className="footer__links">

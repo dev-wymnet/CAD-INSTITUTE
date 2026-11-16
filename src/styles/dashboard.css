@@ -7,7 +7,7 @@
     --d-card: #ffffff;
     --d-line: #e2e7e7;
     --d-muted: #5f6b6b;
-    --d-side: #0b1111;
+    --d-side: #0a1730;
     --d-danger: #c2410c;
     --d-ok: #15803d;
     --d-warn: #b45309;
@@ -171,7 +171,7 @@
     color: var(--c-white);
   }
   .dash__link[aria-current="page"] {
-    background: rgb(61 220 255 / 0.14);
+    background: rgb(45 212 191 / 0.14);
     color: var(--c-white);
   }
   .dash__link[aria-current="page"] svg {
@@ -258,7 +258,7 @@
   .dflash a,
   .dmuted a,
   .dfield__help a {
-    color: #0e7490;
+    color: #0f766e;
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -539,7 +539,7 @@
     height: 16px;
   }
   .dbtn:hover {
-    background: #1d2626;
+    background: #1b2b47;
   }
   .dbtn:disabled {
     opacity: 0.6;
@@ -578,7 +578,7 @@
     padding-block: 12px;
   }
   .dlink {
-    color: #0e7490;
+    color: #0f766e;
     font-weight: 600;
     cursor: pointer;
   }
@@ -606,7 +606,7 @@
   }
   .dbadge--new {
     background: #e0f7fc;
-    color: #0e7490;
+    color: #0f766e;
   }
   .dbadge--info {
     background: #e0ecff;
@@ -719,7 +719,7 @@
     font-weight: 600;
   }
   a.dtable__main:hover {
-    color: #0e7490;
+    color: #0f766e;
   }
   .dtable__sub {
     display: block;
@@ -846,7 +846,7 @@
     padding: 10px 14px;
     color: var(--c-white);
     font-size: 14px;
-    box-shadow: 0 10px 30px rgb(8 13 13 / 0.18);
+    box-shadow: 0 10px 30px rgb(10 23 48 / 0.18);
   }
   .dbulk:not(.is-open) {
     background: transparent;
@@ -1018,7 +1018,7 @@
   .dinput:focus {
     border-color: #0891b2;
     outline: none;
-    box-shadow: 0 0 0 3px rgb(61 220 255 / 0.25);
+    box-shadow: 0 0 0 3px rgb(45 212 191 / 0.25);
   }
   .dinput[aria-invalid="true"] {
     border-color: var(--d-danger);
@@ -1150,7 +1150,7 @@
     border-radius: 12px;
     background: var(--d-card);
     padding: 4px;
-    box-shadow: 0 16px 40px rgb(8 13 13 / 0.16);
+    box-shadow: 0 16px 40px rgb(10 23 48 / 0.16);
   }
   .dpick__option {
     border-radius: 8px;
@@ -1158,7 +1158,7 @@
     cursor: pointer;
   }
   .dpick__option[aria-selected="true"] {
-    background: rgb(61 220 255 / 0.16);
+    background: rgb(45 212 191 / 0.16);
   }
   .dpick__note {
     padding: 8px 10px;
@@ -1246,7 +1246,7 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: rgb(8 13 13 / 0.75);
+    background: rgb(10 23 48 / 0.75);
     color: var(--c-white);
   }
   .dgallery__tools button:disabled {
@@ -1371,7 +1371,7 @@
   }
   .dtimeline__item--note .dtimeline__icon {
     background: #e0f7fc;
-    color: #0e7490;
+    color: #0f766e;
   }
   .dtimeline__item--create .dtimeline__icon {
     background: #dcfce7;
@@ -1449,7 +1449,7 @@
     white-space: nowrap;
   }
   .dbars__label a:hover {
-    color: #0e7490;
+    color: #0f766e;
     text-decoration: underline;
   }
   .dbars__track {
@@ -1496,7 +1496,7 @@
     padding: 10px 14px;
   }
   .ddetails summary {
-    color: #0e7490;
+    color: #0f766e;
     font-weight: 600;
     cursor: pointer;
   }
@@ -1576,7 +1576,7 @@
     z-index: 60;
     display: grid;
     place-items: center;
-    background: rgb(8 13 13 / 0.55);
+    background: rgb(10 23 48 / 0.55);
     padding: 16px;
   }
   .dmodal__card {
@@ -1634,8 +1634,8 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgb(8 13 13 / 0.55) 0%, rgb(8 13 13 / 0.1) 38%, rgb(8 13 13 / 0.88) 100%),
-      linear-gradient(90deg, rgb(8 13 13 / 0.35), transparent 60%);
+      linear-gradient(180deg, rgb(10 23 48 / 0.55) 0%, rgb(10 23 48 / 0.1) 38%, rgb(10 23 48 / 0.88) 100%),
+      linear-gradient(90deg, rgb(10 23 48 / 0.35), transparent 60%);
   }
   .dauth__side-inner {
     position: relative;
@@ -1744,7 +1744,7 @@
     font-size: 13px;
   }
   .dauth__foot a {
-    color: #0e7490;
+    color: #0f766e;
     font-weight: 600;
   }
   .dauth__back {
@@ -1976,7 +1976,7 @@
       inset: 0;
       z-index: 39;
       display: block;
-      background: rgb(8 13 13 / 0.55);
+      background: rgb(10 23 48 / 0.55);
     }
     .dash__side {
       position: fixed;
@@ -2145,7 +2145,7 @@
     border-radius: 14px;
     background: #fff;
     padding: 40px 44px;
-    box-shadow: 0 10px 40px rgb(8 13 13 / 0.12);
+    box-shadow: 0 10px 40px rgb(10 23 48 / 0.12);
   }
   .receipt__head {
     display: flex;
@@ -2255,10 +2255,10 @@
     margin: 0 auto;
     overflow: hidden;
     background:
-      radial-gradient(60% 50% at 100% 0%, rgb(61 220 255 / 0.12), transparent 70%),
-      radial-gradient(50% 40% at 0% 100%, rgb(121 112 255 / 0.1), transparent 70%),
+      radial-gradient(60% 50% at 100% 0%, rgb(45 212 191 / 0.12), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgb(79 140 255 / 0.1), transparent 70%),
       #fff;
-    box-shadow: 0 10px 40px rgb(8 13 13 / 0.12);
+    box-shadow: 0 10px 40px rgb(10 23 48 / 0.12);
     color: var(--c-dark);
   }
   .cert__frame {

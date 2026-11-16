@@ -19,9 +19,9 @@ import { CtaRibbons } from "@/components/home/cta-ribbons";
 import { inView, reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  title: "Student Projects & Innovation",
+  title: "Projects Built at CAD",
   description:
-    "Student robots, smart-home builds, IoT devices, telecom and network projects and embedded systems from CAD Institute learners.",
+    "Applications, AI projects, cybersecurity exercises, robots, IoT devices and network projects built by CAD Institute learners.",
 };
 
 const titleImages = [
@@ -34,6 +34,10 @@ const titleImages = [
 // Brief §13 showcase categories. Real projects are added from the dashboard
 // as learners complete them; until then each category explains what's coming.
 const categories: { key: ProjectCategory; title: string; sub: string; image: string; href: string }[] = [
+  // Go-live brief §5: the practical work in the ND and the professional certificates.
+  { key: "software", title: "Apps & Software", sub: "ND in Computer Science", image: "/images/placeholder/code-monitors.jpg", href: "/programmes/nd-computer-science" },
+  { key: "ai", title: "AI Projects", sub: "Professional Certificate in Artificial Intelligence", image: "/images/placeholder/ai-chip.jpg", href: "/programmes/professional-certificate-artificial-intelligence" },
+  { key: "cybersecurity", title: "Cybersecurity Exercises", sub: "Professional Certificate in Cybersecurity", image: "/images/placeholder/smart-lock-app.jpg", href: "/programmes/professional-certificate-cybersecurity" },
   { key: "robots", title: "Student Robots", sub: "Robotics & Embedded Systems", image: "/images/placeholder/robot-car-arduino.jpg", href: "/programmes/robotics-embedded-systems" },
   { key: "smart-home", title: "Smart-Home Projects", sub: "Smart Infrastructure & IoT", image: "/images/placeholder/smart-thermostat-app.jpg", href: "/programmes/smart-infrastructure-iot" },
   { key: "iot", title: "IoT Devices", sub: "Sensors, controllers & dashboards", image: "/images/placeholder/pi-display-laptop.jpg", href: "/programmes/smart-infrastructure-iot" },
@@ -66,7 +70,8 @@ export default async function ProjectsPage() {
             </span>
           </h1>
           <p className="ihero__details mx-auto mt-6" {...reveal(200)}>
-            Robots, smart-home builds, IoT devices and network projects designed, built and tested by CAD Institute learners.
+            Applications, AI projects, security exercises, robots and connected devices designed, built and tested by CAD
+            Institute learners.
           </p>
         </div>
       </section>
@@ -113,7 +118,7 @@ export default async function ProjectsPage() {
       {projects.length > 0 && (
         <section className="pt-[var(--g-6xl)]" id="showcase">
           <div className="container-site">
-            <SplitHead title="Project Showcase" text="Builds by CAD Institute learners, from the problem they solved to the finished system." />
+            <SplitHead title="Projects Built at CAD" text="Work by CAD Institute learners, from the problem they solved to the finished result." />
             <div className="hub__grid">
               {projects.map((p, i) => (
                 <article key={p.slug} className="hub-card" {...reveal((i % 3) * 120)}>
@@ -166,7 +171,7 @@ export default async function ProjectsPage() {
             cards={[
               { title: "Demonstration Videos", text: "Short videos of finished builds in action, published as each cohort completes its projects.", Icon: Clapperboard },
               { title: "Project Photographs", text: "Photos from problem to final build, showing how each project came together.", Icon: Camera, image: "/images/placeholder/pi-controller-build.jpg" },
-              { title: "Innovation Challenges", text: "Themed challenges where learners solve real problems with IoT, robotics and networks.", Icon: Trophy },
+              { title: "Innovation Challenges", text: "Themed challenges where learners solve real problems with software, AI, security and hardware.", Icon: Trophy },
             ]}
           />
         </div>
@@ -180,7 +185,7 @@ export default async function ProjectsPage() {
             rows={[
               { title: "Problem", sub: "Start with a real need: a task to automate, a fault to detect, a space to make smarter.", tag: "Define", image: "/images/placeholder/team-testing-build.jpg" },
               { title: "Design", sub: "Sketch the system, choose components and plan how they connect.", tag: "Plan", image: "/images/placeholder/cad-design-workstation.jpg" },
-              { title: "Build", sub: "Wire, assemble and program the system on the bench.", tag: "Make", image: "/images/placeholder/hands-wiring-laptop.jpg" },
+              { title: "Build", sub: "Write the code, wire the hardware or configure the system, then put it together.", tag: "Make", image: "/images/placeholder/hands-wiring-laptop.jpg" },
               { title: "Test", sub: "Measure, troubleshoot and improve until it works reliably.", tag: "Prove", image: "/images/placeholder/fiber-field-test.jpg" },
               { title: "Final Project", sub: "Present the working build with photos, video and documentation.", tag: "Show", image: "/images/placeholder/robot-build.jpg" },
             ]}

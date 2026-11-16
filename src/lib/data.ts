@@ -21,6 +21,7 @@ import type {
   Programme,
   Project,
   ProjectCategory,
+  QualificationType,
   SiteSettings,
   Testimonial,
 } from "@/lib/types";
@@ -104,6 +105,9 @@ async function upcomingCohorts(): Promise<UpcomingCohort[] | null> {
 
 /* ------------------------------ programmes ------------------------------ */
 
+const qualificationType = (v: unknown): QualificationType =>
+  v === "nd" || v === "professional_certificate" ? v : "skills";
+
 const seedProgrammesFull = (): Programme[] =>
   seedProgrammes.map((p) => {
     const d = programmeDetail[p.slug as keyof typeof programmeDetail];
@@ -127,7 +131,11 @@ const toProgramme = (r: Row, next: UpcomingCohort | undefined): Programme => ({
     nsqLevel: str(r.nsq_level),
     awardingBody: str(r.awarding_body),
     qualityAssuranceBody: str(r.quality_assurance_body),
+    wording: str(r.accreditation_wording),
   },
+  qualificationType: qualificationType(r.qualification_type),
+  deliveryFormat: str(r.delivery_format),
+  fees: str(r.fees),
   duration: str(r.duration),
   admissionRequirements: str(r.admission_requirements),
   assessment: str(r.assessment),
@@ -209,7 +217,15 @@ export async function getInstructors(): Promise<Instructor[]> {
   if (!rows) return [];
   return rows
     .filter((r) => r.published)
-    .map((r) => ({ id: String(r.id), name: String(r.name), title: str(r.title), bio: str(r.bio), photo: str(r.photo) }));
+    .map((r) => ({
+      id: String(r.id),
+      name: String(r.name),
+      title: str(r.title),
+      bio: str(r.bio),
+      photo: str(r.photo),
+      qualifications: str(r.qualifications),
+      expertise: list(r.expertise),
+    }));
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
@@ -301,7 +317,7 @@ export async function getPost(slug: string) {
 const toProject = (r: Row): Project => ({
   slug: String(r.slug),
   title: String(r.title),
-  category: (str(r.category) as ProjectCategory | null) ?? "robots",
+  category: (str(r.category) as ProjectCategory | null) ?? "software",
   summary: str(r.summary),
   learners: str(r.learners),
   problem: str(r.problem),
@@ -361,7 +377,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   const rows = await select("site_settings", "*", []);
   lifetime(rows);
   const r = rows?.[0];
-  if (!r) return { contact: { ...site.contact }, social: { ...site.social }, announcement: null };
+  if (!r) return { contact: { ...site.contact }, social: { ...site.social }, announcement: null, portalUrl: null, facilityPhotos: [] };
   const until = str(r.announcement_until);
   const text = str(r.announcement_text);
   return {
@@ -382,6 +398,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       tiktok: str(r.tiktok),
     },
     announcement: r.announcement_on && text && (!until || until >= todayISO()) ? { text, link: str(r.announcement_link) } : null,
+    portalUrl: str(r.portal_url),
+    facilityPhotos: list(r.facility_photos),
   };
 }
 

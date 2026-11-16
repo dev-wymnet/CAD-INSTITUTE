@@ -5,6 +5,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import type { FormState } from "@/lib/dashboard/form-state";
 import { enquiryStatusOptions, enquiryTypeOptions, sourceOptions, type Option } from "@/lib/dashboard/options";
 import { Checkbox, FormMessage, Input, Select, StateForm, TextArea } from "./controls";
+import { GalleryField } from "./fields";
 
 type Action = (prev: FormState, fd: FormData) => Promise<FormState>;
 const idle: FormState = { status: "idle" };
@@ -93,8 +94,25 @@ export function SiteSettingsForm({ action, values }: { action: Action; values: R
               <Input name="phone" label="Phone (as shown)" state={state} defaultValue={values.phone} placeholder="e.g. +234 803 123 4567" half />
               <Input name="email" label="Email" type="email" state={state} defaultValue={values.email} half />
               <Input name="hours" label="Opening hours" state={state} defaultValue={values.hours} placeholder="e.g. Mon–Sat, 8am–6pm" half />
-              <Input name="address" label="Address" state={state} defaultValue={values.address} />
-              <Input name="map_url" label="Google Maps link" type="url" state={state} defaultValue={values.map_url} placeholder="https://maps.google.com/…" />
+              <Input name="address" label="Address" state={state} defaultValue={values.address} help="The confirmed Abuja address. The Visit CAD Institute map is drawn from it." />
+              <Input name="map_url" label="Google Maps link" type="url" state={state} defaultValue={values.map_url} placeholder="https://maps.google.com/…" help="Optional: the institute's own Google Maps page, for the “Get directions” button." />
+            </div>
+          </section>
+          <section className="dform__section">
+            <h2 className="dform__section-title">Visit CAD Institute</h2>
+            <p className="dform__section-note">
+              Authentic photographs of the classrooms and facilities, shown in the Visit CAD Institute section on the homepage and Contact page. The
+              photo strip stays hidden until at least one is added.
+            </p>
+            <GalleryField name="facility_photos" defaultValue={values.facility_photos} folder="facilities" />
+          </section>
+          <section className="dform__section">
+            <h2 className="dform__section-title">Student Login</h2>
+            <p className="dform__section-note">
+              The CAD learning portal (Control 53). The Student Login button appears in the website header and footer once this link is set.
+            </p>
+            <div className="dform__grid">
+              <Input name="portal_url" label="Learning portal link" type="url" state={state} defaultValue={values.portal_url} placeholder="https://…" />
             </div>
           </section>
           <section className="dform__section">

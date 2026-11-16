@@ -3,11 +3,12 @@
 export const site = {
   name: "CAD Institute of Technology",
   shortName: "CAD Institute",
-  tagline: "Learn. Build. Innovate.",
-  headline: "Building Practical Skills for the Future of Technology",
-  areas: ["Telecommunications", "Smart Infrastructure", "IoT", "Robotics", "Emerging Technologies"],
+  // Go-live brief §3: the suggested tagline and homepage headline.
+  tagline: "Build Your Foundation. Develop Your Skills. Shape Your Future.",
+  headline: "Study Computer Science. Build Skills in Artificial Intelligence and Cybersecurity.",
+  areas: ["National Diploma in Computer Science", "Artificial Intelligence", "Cybersecurity", "Practical Technology Skills"],
   description:
-    "CAD Institute of Technology is a practical technology and skills institution offering training in telecommunications, smart infrastructure, IoT and robotics, professional bootcamps, and the CAD Digital Hub & Tech Boutique.",
+    "CAD Institute of Technology in Abuja offers the National Diploma (ND) in Computer Science, additional professional certificates in Cybersecurity and Artificial Intelligence, practical technology skills programmes, bootcamps and career preparation.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   // Fallbacks only: the live contact details and social links are edited in
   // the dashboard (Settings) and read with getSiteSettings().
@@ -28,6 +29,9 @@ export const site = {
     tiktok: null as string | null,
   },
 };
+
+/** Where every "Enquire Now" button goes: the Request Programme Details form. */
+export const ENQUIRE_HREF = "/contact#message";
 
 /** WhatsApp chat link with an optional pre-filled message; the contact page until a number is set. */
 export function whatsappLink(message?: string, whatsapp?: string | null) {

@@ -3,7 +3,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { AsteriskIcon } from "@/components/ui/icons";
 import { reveal } from "@/lib/reveal";
 
-const phrases = ["Apply Now", "Register for a Bootcamp", "Learn. Build. Innovate."];
+const phrases = ["Apply Now", "Build Your Foundation", "Develop Your Skills", "Shape Your Future"];
 
 function Items() {
   return (

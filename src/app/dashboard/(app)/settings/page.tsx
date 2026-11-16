@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Settings" };
 
 const asValues = (row: Record<string, unknown> | null) => {
   const values: Record<string, string> = {};
-  for (const [k, v] of Object.entries(row ?? {})) values[k] = v == null ? "" : String(v);
+  for (const [k, v] of Object.entries(row ?? {})) values[k] = v == null ? "" : Array.isArray(v) ? JSON.stringify(v) : String(v);
   return values;
 };
 
@@ -29,7 +29,10 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHead title="Settings" lead="Contact details, social links and the announcement used across the website, plus what receipts and certificates print." />
+      <PageHead
+        title="Settings"
+        lead="Contact details, facility photos, the Student Login link, social links and the announcement used across the website, plus what receipts and certificates print."
+      />
 
       {canView(staff.access, "site") && (
         <section className="dcard">

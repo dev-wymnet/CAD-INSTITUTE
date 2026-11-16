@@ -9,7 +9,8 @@ import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Apply Now",
-  description: "Enquire about or apply for a CAD Institute of Technology skills programme.",
+  description:
+    "Apply for the ND in Computer Science, a professional certificate in Cybersecurity or Artificial Intelligence, or a skills programme at CAD Institute of Technology.",
 };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -33,7 +34,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Search
                     <Clock aria-hidden="true" strokeWidth={1.7} /> Takes about 3 minutes
                   </span>
                   <span>
-                    <MapPin aria-hidden="true" strokeWidth={1.7} /> Skills programme enquiry
+                    <MapPin aria-hidden="true" strokeWidth={1.7} /> Programme application
                   </span>
                 </div>
               </div>
@@ -41,8 +42,9 @@ export default async function ApplyPage({ searchParams }: { searchParams: Search
 
             <div className="formpage__intro rich" {...reveal(120)}>
               <p>
-                Use this form to enquire about or apply for one of our practical technology programmes in Smart Infrastructure &amp; IoT,
-                Telecommunications &amp; Network Infrastructure, or Robotics &amp; Embedded Systems.
+                Use this form to apply for the National Diploma (ND) in Computer Science, a professional certificate in
+                Cybersecurity or Artificial Intelligence, or one of our practical skills programmes in Smart Infrastructure
+                &amp; IoT, Telecommunications &amp; Network Infrastructure, or Robotics &amp; Embedded Systems.
               </p>
               <h6>What happens next</h6>
               <ul>

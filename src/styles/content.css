@@ -48,7 +48,7 @@
   .article__event svg {
     width: 18px;
     height: 18px;
-    color: #0e7490;
+    color: #0f766e;
   }
   .article__image {
     position: relative;
@@ -164,7 +164,7 @@
   .quote__mark {
     width: 32px;
     height: 32px;
-    color: #0e7490;
+    color: #0f766e;
   }
   .quote__text {
     flex: 1;
@@ -232,7 +232,7 @@
     letter-spacing: var(--ls-s);
   }
   .team__title {
-    color: #0e7490;
+    color: #0f766e;
     font-weight: 500;
   }
   .team__bio {
@@ -389,7 +389,7 @@
     transition: background-color 0.2s ease;
   }
   .verify-form__submit:hover {
-    background: #1d2626;
+    background: #1b2b47;
   }
   .verify__note {
     max-width: 460px;

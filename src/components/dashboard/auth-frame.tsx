@@ -25,7 +25,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
           </p>
           <div className="dauth__pitch">
             <p className="dauth__kicker">Staff dashboard</p>
-            <p className="dauth__headline">Learn. Build. Innovate.</p>
+            <p className="dauth__headline">Build Your Foundation. Develop Your Skills. Shape Your Future.</p>
             <p className="dauth__sub">Enquiries, learners, fees, courses, the Digital Hub and the website, in one place.</p>
           </div>
         </div>

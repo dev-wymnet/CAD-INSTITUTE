@@ -10,10 +10,12 @@ import FlowingMenu from "@/components/reactbits/FlowingMenu";
 import { ButtonLink } from "@/components/ui/button";
 import { CtaRibbons } from "@/components/home/cta-ribbons";
 import { Testimonials } from "@/components/sections/people";
+import { CareerPaths } from "@/components/sections/career-paths";
 
 export const metadata: Metadata = {
-  title: "Career & Entrepreneurship Support",
-  description: "CV support, interview preparation, portfolio development and entrepreneurship guidance for CAD Institute learners.",
+  title: "Career Paths & Support",
+  description:
+    "Explore career paths in software development, IT support, artificial intelligence and cybersecurity, with CV, interview, portfolio and entrepreneurship support for CAD Institute learners.",
 };
 
 const serviceText: Record<string, string> = {
@@ -54,6 +56,8 @@ export default function CareerSupportPage() {
         </div>
       </section>
 
+      <CareerPaths className="pb-[var(--g-6xl)]" />
+
       <DarkBand kicker="Learning in Action" title="The Work Behind Every Portfolio" text="Every portfolio starts at the bench: wiring, soldering, configuring and testing. Drag to explore.">
         <PhotoGallery
           label="Photos of practical training work"
@@ -85,7 +89,7 @@ export default function CareerSupportPage() {
             alt="A learner working on a laptop"
             tiles={[
               { title: "Project Portfolios", text: "Every learner finishes with builds they can show and explain.", Icon: FolderKanban, tone: "accent" },
-              { title: "Job-Ready Skills", text: "Installation, configuration and troubleshooting employers need.", Icon: Briefcase },
+              { title: "Practical Skills", text: "Coding, configuration and troubleshooting skills employers look for.", Icon: Briefcase },
               { title: "Enterprise Mindset", text: "Guidance for learners who want to start a tech service.", Icon: Lightbulb, tone: "blue" },
               { title: "One-to-One Guidance", text: "Advice tailored to your goals and the route you choose.", Icon: GraduationCap },
             ]}

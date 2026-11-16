@@ -1,11 +1,12 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { whatsappLink } from "@/content/site";
-import { getSiteSettings } from "@/lib/data";
+import { getProgrammes, getSiteSettings } from "@/lib/data";
+import { programmeGroup } from "@/lib/enquiry";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { reveal } from "@/lib/reveal";
 
 export async function Enquiry() {
-  const { contact: c } = await getSiteSettings();
+  const [{ contact: c }, programmes] = await Promise.all([getSiteSettings(), getProgrammes()]);
   const contacts = [
     { Icon: MessageCircle, label: "WhatsApp", value: c.whatsapp ? `+${c.whatsapp}` : "Number coming soon", href: whatsappLink(undefined, c.whatsapp) },
     { Icon: Phone, label: "Phone", value: c.phone ?? "Number coming soon", href: c.phone ? `tel:${c.phone}` : null },
@@ -18,18 +19,19 @@ export async function Enquiry() {
       <div className="container-site">
         <div className="head-center">
           <span className="kicker" {...reveal()}>
-            Enquire or Apply
+            Enquire Now
           </span>
           <h2 className="enq__title" {...reveal(100)}>
-            Ready to Learn, Build and Innovate?
+            Request Programme Details
           </h2>
           <p className="enq__details" {...reveal(200)}>
-            Send a quick message and our admissions team will help you choose the right programme, bootcamp or service.
+            Tell us what you&apos;d like to study and our admissions team will send you details of the ND, the professional
+            certificates or any of our programmes.
           </p>
         </div>
 
         <div className="enq__wrap" {...reveal(150)}>
-          <EnquiryForm />
+          <EnquiryForm programmes={programmes.map((p) => ({ title: p.title, group: programmeGroup(p.qualificationType) }))} />
         </div>
 
         <ul className="enq__contacts" {...reveal()}>
