@@ -27,24 +27,10 @@
     gap: var(--g-s);
   }
   .pathway__step {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     color: var(--c-light-gray);
     font-size: var(--p-l);
     line-height: var(--lh-l);
     font-weight: 500;
-  }
-  .pathway__step span {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid color-mix(in oklab, var(--c-accent) 55%, transparent);
-    border-radius: var(--r-pill);
-    color: var(--c-accent);
-    font-size: var(--p-s);
-    font-weight: 600;
   }
   .pathway__plus {
     display: grid;
@@ -67,7 +53,7 @@
     text-align: center;
   }
 
-  .pcard {
+  .qcard {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -78,16 +64,16 @@
     padding: var(--g-l);
     transition: border-color 0.3s ease;
   }
-  .pcard:hover,
-  .pcard:focus-within {
+  .qcard:hover,
+  .qcard:focus-within {
     border-color: color-mix(in oklab, var(--c-accent) 45%, transparent);
   }
-  .pcard--main {
+  .qcard--main {
     background:
       radial-gradient(110% 55% at 50% 118%, color-mix(in oklab, var(--c-accent) 45%, transparent), transparent 72%),
       var(--c-dark-field);
   }
-  .pcard__media {
+  .qcard__media {
     position: relative;
     display: block;
     width: 100%;
@@ -96,14 +82,14 @@
     border-radius: var(--r-l);
     aspect-ratio: 16 / 9;
   }
-  .pcard__media img {
+  .qcard__media img {
     object-fit: cover;
     transition: transform 0.5s ease;
   }
-  .pcard__media:hover img {
+  .qcard__media:hover img {
     transform: scale(1.05);
   }
-  .pcard__type {
+  .qcard__type {
     color: var(--c-accent);
     font-size: var(--p-s);
     line-height: var(--lh-l);
@@ -111,7 +97,7 @@
     letter-spacing: 0.02em;
     text-transform: uppercase;
   }
-  .pcard__title {
+  .qcard__title {
     color: var(--c-white);
     font-size: var(--h6);
     line-height: var(--lh-m);
@@ -119,22 +105,22 @@
     letter-spacing: var(--ls-s);
     transition: color 0.3s ease;
   }
-  .pcard--main .pcard__title {
+  .qcard--main .qcard__title {
     font-size: var(--h5);
   }
-  .pcard__title:hover {
+  .qcard__title:hover {
     color: var(--c-accent);
   }
-  .pcard__text {
+  .qcard__text {
     color: var(--c-light-gray);
   }
-  .pcard__facts {
+  .qcard__facts {
     display: grid;
     gap: 8px;
     width: 100%;
     margin-top: 4px;
   }
-  .pcard__fact {
+  .qcard__fact {
     display: flex;
     justify-content: space-between;
     gap: 16px;
@@ -142,14 +128,14 @@
     padding-bottom: 8px;
     color: var(--c-light-gray);
   }
-  .pcard__fact dt {
+  .qcard__fact dt {
     flex: none;
   }
-  .pcard__fact dd {
+  .qcard__fact dd {
     color: var(--c-white);
     text-align: right;
   }
-  .pcard__link {
+  .qcard__link {
     margin-top: 6px;
     color: var(--c-white);
   }

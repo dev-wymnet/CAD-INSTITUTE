@@ -45,7 +45,6 @@ export function LearningPathway({
           {nd.length > 0 && (
             <div className="pathway__col">
               <p className="pathway__step" {...reveal()}>
-                <span>01</span>
                 Academic qualification
               </p>
               {nd.map((p) => (
@@ -63,7 +62,6 @@ export function LearningPathway({
           {certificates.length > 0 && (
             <div className="pathway__col">
               <p className="pathway__step" {...reveal()}>
-                <span>{nd.length ? "02" : "01"}</span>
                 Additional professional certificates
               </p>
               {certificates.map((p, i) => (
@@ -91,28 +89,28 @@ function PathwayCard({ programme: p, main = false, delay = 0 }: { programme: Pro
   );
 
   return (
-    <article className={cn("pcard", main && "pcard--main")} {...reveal(delay)}>
+    <article className={cn("qcard", main && "qcard--main")} {...reveal(delay)}>
       {main && (
-        <Link href={href} className="pcard__media" tabIndex={-1} aria-hidden="true">
+        <Link href={href} className="qcard__media" tabIndex={-1} aria-hidden="true">
           <Image src={p.image} alt="" fill sizes="(min-width: 992px) 560px, 100vw" className="photo" />
         </Link>
       )}
-      <span className="pcard__type">{qualificationLabel[p.qualificationType ?? "skills"]}</span>
-      <Link href={href} className="pcard__title">
+      <span className="qcard__type">{qualificationLabel[p.qualificationType ?? "skills"]}</span>
+      <Link href={href} className="qcard__title">
         {p.title}
       </Link>
-      <p className="pcard__text">{p.summary}</p>
+      <p className="qcard__text">{p.summary}</p>
       {facts.length > 0 && (
-        <dl className="pcard__facts">
+        <dl className="qcard__facts">
           {facts.map(([k, v]) => (
-            <div key={k} className="pcard__fact">
+            <div key={k} className="qcard__fact">
               <dt>{k}</dt>
               <dd>{v}</dd>
             </div>
           ))}
         </dl>
       )}
-      <Link href={href} className="link-line pcard__link" aria-label={`View ${p.title}`}>
+      <Link href={href} className="link-line qcard__link" aria-label={`View ${p.title}`}>
         <span className="link-line__row">
           {main ? "View the Diploma" : "View Certificate"}
           <ArrowIcon />
