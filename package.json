@@ -22,14 +22,14 @@
     "gsap": "^3.15.0",
     "lucide-react": "^1.53.0",
     "motion": "^12.43.0",
-    "next": "16.4.0",
+    "next": "16.4.6",
     "ogl": "^1.0.11",
     "qrcode": "1.5.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.0",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "1.20.10",
@@ -40,7 +40,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.0",
+    "eslint-config-next": "16.4.6",
     "pg": "^8.23.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
