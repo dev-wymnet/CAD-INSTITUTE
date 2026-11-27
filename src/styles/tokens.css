@@ -11,9 +11,19 @@
   --c-light-gray: #8b99ad;
   --c-border: #dedede;
   --c-white: #ffffff;
-  --c-accent: #2dd4bf;
-  --c-accent-soft: rgb(45 212 191 / 0.1);
-  --c-violet: #4f8cff;
+  /* Colour hierarchy, taken from the CAD logo:
+     navy (--c-dark)      backgrounds and main text
+     green (--c-accent)   the action colour: buttons, highlights, links on dark
+     blue (--c-violet)    secondary brand colour: hovers, secondary fills
+     white                surfaces and text on dark
+     orange (--c-signal)  form errors only
+     The logo's own colours are --c-brand-blue / --c-brand-green; the accent
+     and secondary are the same hues, lightened so they read on navy. */
+  --c-brand-blue: #041c89;
+  --c-brand-green: #148b28;
+  --c-accent: #3cc35c;
+  --c-accent-soft: rgb(60 195 92 / 0.1);
+  --c-violet: #3554e0;
   --c-signal: #ff5d2b;
 
   --h1: 100px;

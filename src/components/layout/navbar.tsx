@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -65,7 +66,8 @@ export function Navbar({ nav: mainNav = fallbackNav, portalUrl = null }: { nav?:
         <div className="nav__bar">
           <div className="nav__left">
             <Link href="/" className="nav__brand" aria-label="CAD Institute of Technology, home" onClick={close}>
-              <span className="nav__brand-mark" aria-hidden="true" />
+              <Image src="/brand/cad-mark-on-dark.png" alt="" width={220} height={256} priority className="nav__brand-logo nav__brand-logo--dark" />
+              <Image src="/brand/cad-mark.png" alt="" width={220} height={256} className="nav__brand-logo nav__brand-logo--light" />
               <span>
                 CAD<span className="nav__brand-light"> Institute</span>
               </span>

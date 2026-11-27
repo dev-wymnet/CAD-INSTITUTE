@@ -91,12 +91,19 @@
     width: 22px;
     height: 22px;
   }
+  /* The CAD logo mark: white and green on the dark dashboard, full colour on paper. */
   .dash__mark {
     display: inline-block;
     flex: none;
-    width: 12px;
-    height: 12px;
-    background: var(--c-accent);
+    width: 19px;
+    height: 22px;
+    background: url("/brand/cad-mark-on-dark.png") center / contain no-repeat;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .receipt__brand .dash__mark,
+  .cert__brand .dash__mark {
+    background-image: url("/brand/cad-mark.png");
   }
   .dash__search {
     position: relative;
@@ -171,7 +178,7 @@
     color: var(--c-white);
   }
   .dash__link[aria-current="page"] {
-    background: rgb(45 212 191 / 0.14);
+    background: rgb(60 195 92 / 0.14);
     color: var(--c-white);
   }
   .dash__link[aria-current="page"] svg {
@@ -258,7 +265,7 @@
   .dflash a,
   .dmuted a,
   .dfield__help a {
-    color: #0f766e;
+    color: #117a23;
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -578,7 +585,7 @@
     padding-block: 12px;
   }
   .dlink {
-    color: #0f766e;
+    color: #117a23;
     font-weight: 600;
     cursor: pointer;
   }
@@ -606,7 +613,7 @@
   }
   .dbadge--new {
     background: #e0f7fc;
-    color: #0f766e;
+    color: #117a23;
   }
   .dbadge--info {
     background: #e0ecff;
@@ -719,7 +726,7 @@
     font-weight: 600;
   }
   a.dtable__main:hover {
-    color: #0f766e;
+    color: #117a23;
   }
   .dtable__sub {
     display: block;
@@ -1018,7 +1025,7 @@
   .dinput:focus {
     border-color: #0891b2;
     outline: none;
-    box-shadow: 0 0 0 3px rgb(45 212 191 / 0.25);
+    box-shadow: 0 0 0 3px rgb(60 195 92 / 0.25);
   }
   .dinput[aria-invalid="true"] {
     border-color: var(--d-danger);
@@ -1158,7 +1165,7 @@
     cursor: pointer;
   }
   .dpick__option[aria-selected="true"] {
-    background: rgb(45 212 191 / 0.16);
+    background: rgb(60 195 92 / 0.16);
   }
   .dpick__note {
     padding: 8px 10px;
@@ -1371,7 +1378,7 @@
   }
   .dtimeline__item--note .dtimeline__icon {
     background: #e0f7fc;
-    color: #0f766e;
+    color: #117a23;
   }
   .dtimeline__item--create .dtimeline__icon {
     background: #dcfce7;
@@ -1449,7 +1456,7 @@
     white-space: nowrap;
   }
   .dbars__label a:hover {
-    color: #0f766e;
+    color: #117a23;
     text-decoration: underline;
   }
   .dbars__track {
@@ -1496,7 +1503,7 @@
     padding: 10px 14px;
   }
   .ddetails summary {
-    color: #0f766e;
+    color: #117a23;
     font-weight: 600;
     cursor: pointer;
   }
@@ -1744,7 +1751,7 @@
     font-size: 13px;
   }
   .dauth__foot a {
-    color: #0f766e;
+    color: #117a23;
     font-weight: 600;
   }
   .dauth__back {
@@ -2255,8 +2262,8 @@
     margin: 0 auto;
     overflow: hidden;
     background:
-      radial-gradient(60% 50% at 100% 0%, rgb(45 212 191 / 0.12), transparent 70%),
-      radial-gradient(50% 40% at 0% 100%, rgb(79 140 255 / 0.1), transparent 70%),
+      radial-gradient(60% 50% at 100% 0%, rgb(60 195 92 / 0.12), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgb(53 84 224 / 0.1), transparent 70%),
       #fff;
     box-shadow: 0 10px 40px rgb(10 23 48 / 0.12);
     color: var(--c-dark);
@@ -2282,8 +2289,8 @@
     letter-spacing: -0.03em;
   }
   .cert__brand .dash__mark {
-    width: 1.3cqw;
-    height: 1.3cqw;
+    width: 1.7cqw;
+    height: 2cqw;
   }
   .cert__title {
     margin: 2.6cqw 0 1.6cqw;

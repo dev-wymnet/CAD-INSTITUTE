@@ -95,7 +95,7 @@ export function SiteSettingsForm({ action, values }: { action: Action; values: R
               <Input name="email" label="Email" type="email" state={state} defaultValue={values.email} half />
               <Input name="hours" label="Opening hours" state={state} defaultValue={values.hours} placeholder="e.g. Mon–Sat, 8am–6pm" half />
               <Input name="address" label="Address" state={state} defaultValue={values.address} help="The confirmed Abuja address. The Visit CAD Institute map is drawn from it." />
-              <Input name="map_url" label="Google Maps link" type="url" state={state} defaultValue={values.map_url} placeholder="https://maps.google.com/…" help="Optional: the institute's own Google Maps page, for the “Get directions” button." />
+              <Input name="map_url" label="Google Maps link" type="url" state={state} defaultValue={values.map_url} placeholder="https://maps.google.com/…" help="Drop a pin on the institute in Google Maps, choose Share and paste the full link here (after opening it once, so the address bar shows the @ coordinates). The map then shows the exact spot, and “Get Directions” uses it." />
             </div>
           </section>
           <section className="dform__section">

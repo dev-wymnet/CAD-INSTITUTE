@@ -118,8 +118,8 @@ export default async function BootcampPage({ params }: { params: Promise<{ slug:
                 <BorderGlow
                   backgroundColor="#12233f"
                   borderRadius={20}
-                  glowColor="172 66 50"
-                  colors={["#2dd4bf", "#4f8cff", "#2dd4bf"]}
+                  glowColor="134 53 50"
+                  colors={["#3cc35c", "#3554e0", "#3cc35c"]}
                   glowRadius={36}
                   edgeSensitivity={26}
                 >

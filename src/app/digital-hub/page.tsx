@@ -43,7 +43,8 @@ const serviceCards: BentoItem[] = [
   { label: "Support", title: "Email & Computer Help", text: "Email set-up, everyday digital assistance and help with common computer problems.", icon: <Laptop aria-hidden="true" strokeWidth={1.7} /> },
 ];
 
-const tints = ["#2dd4bf", "#4f8cff", "#ff5d2b"];
+// Logo green and blue, alternating (see the colour hierarchy in tokens.css).
+const tints = ["#3cc35c", "#3554e0"];
 
 export default async function DigitalHubPage() {
   const [services, categories, products, settings, programmes] = await Promise.all([

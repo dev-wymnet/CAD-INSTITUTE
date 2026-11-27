@@ -11,7 +11,7 @@ type Stat = { value: number; unit: string; text: string; tone: "accent" | "light
 const pills: { label: string; x: string; y: number; r: number; o: number; tone: string }[] = [
   { label: "Practical Training", x: "10.4%", y: 177, r: 12, o: 0, tone: "bg-white text-ink" },
   { label: "Hands-on Projects", x: "27%", y: 178, r: -28, o: 1, tone: "bg-accent text-ink" },
-  { label: "Industry-Focused", x: "41%", y: 112, r: 9, o: 3, tone: "bg-signal text-white" },
+  { label: "Industry-Focused", x: "41%", y: 112, r: 9, o: 3, tone: "bg-violet text-white" },
   { label: "Career-Ready", x: "43.2%", y: 200, r: 5, o: 2, tone: "bg-white text-ink" },
   { label: "Future-Proof", x: "61%", y: 174, r: -26, o: 4, tone: "bg-white/10 text-white" },
   { label: "Innovation-Driven", x: "76.8%", y: 228, r: 8, o: 5, tone: "bg-accent text-ink" },

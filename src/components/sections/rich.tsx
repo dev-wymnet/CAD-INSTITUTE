@@ -63,7 +63,7 @@ export function SpotlightGrid({ items, columns = 3 }: { items: SpotlightItem[]; 
         <div key={it.title} className="sgrid__cell" {...reveal((i % columns) * 90)}>
           <SpotlightCard
             className="sgrid__card"
-            spotlightColor="#2dd4bf"
+            spotlightColor="#3cc35c"
             intensity={0.22}
             spotlightSize={260}
             proximity={120}

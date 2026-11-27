@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/data";
 import type { SiteSettings } from "@/lib/types";
@@ -31,6 +32,9 @@ export async function Footer() {
       <div className="container-site">
         <div className="footer__top">
           <div className="footer__left" {...reveal()}>
+            <Link href="/" className="footer__brand" aria-label="CAD Institute of Technology, home">
+              <Image src="/brand/cad-logo-on-dark.png" alt="CAD Institute of Technology" width={929} height={400} sizes="200px" />
+            </Link>
             <h2 className="footer__title">Sign up for course updates.</h2>
             <NewsletterForm />
             <p className="footer__note">No spam. Just useful updates.</p>

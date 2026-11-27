@@ -15,7 +15,7 @@ import { pointAt, rng, routeTraces, type Trace } from "@/lib/circuit";
  * - reduced motion or Data Saver: the board with a few lit signals, standing still
  */
 
-const ACCENT = [45, 212, 191] as const;
+const ACCENT = [60, 195, 92] as const;
 const rgba = (a: number) => `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${a})`;
 
 type Pulse = { trace: Trace; pos: number; speed: number; trail: number; wait: number; bright: boolean };

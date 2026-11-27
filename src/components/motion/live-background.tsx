@@ -21,8 +21,8 @@ import { cn } from "@/lib/utils";
 
 type Effect = { load: ComponentType<Record<string, unknown>>; props: Record<string, unknown>; webgl: boolean };
 
-const accent = "#2dd4bf";
-const violet = "#4f8cff";
+const accent = "#3cc35c";
+const violet = "#3554e0";
 
 const effects = {
   rays: {

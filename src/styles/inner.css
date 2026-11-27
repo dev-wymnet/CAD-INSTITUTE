@@ -18,8 +18,11 @@
   body:has([data-nav="light"]) .nav__brand-light {
     color: rgb(10 23 48 / 0.6);
   }
-  body:has([data-nav="light"]) .nav__brand-mark::after {
-    background: var(--c-light-field);
+  body:has([data-nav="light"]) .nav__brand-logo--dark {
+    display: none;
+  }
+  body:has([data-nav="light"]) .nav__brand-logo--light {
+    display: block;
   }
   body:has([data-nav="light"]) .nav__link {
     color: var(--c-dark-gray);
@@ -422,7 +425,7 @@
   }
   .pcard--3 {
     background: color-mix(in oklab, var(--c-accent) 32%, white);
-    color: #134e4a;
+    color: #14532d;
   }
   .pcard__art {
     position: absolute;

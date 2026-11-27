@@ -45,20 +45,14 @@
     font-weight: 700;
     letter-spacing: -0.04em;
   }
-  .nav__brand-mark {
-    position: relative;
-    width: 14px;
-    height: 14px;
-    background: var(--c-accent);
+  /* The CAD logo mark: white and green on the dark bar, full colour on light pages. */
+  .nav__brand-logo {
+    flex: none;
+    width: auto;
+    height: 30px;
   }
-  .nav__brand-mark::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 6px;
-    height: 6px;
-    background: var(--c-dark);
+  .nav__brand-logo--light {
+    display: none;
   }
   .nav__brand-light {
     font-weight: 500;
@@ -433,6 +427,15 @@
   }
   .footer__left {
     max-width: 345px;
+  }
+  .footer__brand {
+    display: inline-block;
+    margin-bottom: var(--g-l);
+  }
+  .footer__brand img {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
   }
   .footer__title {
     color: var(--c-white);

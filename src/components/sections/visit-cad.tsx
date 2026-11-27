@@ -7,6 +7,13 @@ import { Marquee } from "@/components/ui/marquee";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
 import { reveal } from "@/lib/reveal";
 
+/** "lat,lng" from a Google Maps link, when it has them. */
+function coordinates(url: string | null): string | null {
+  if (!url) return null;
+  const m = url.match(/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/) ?? url.match(/[?&](?:q|query|ll)=(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/);
+  return m ? `${m[1]},${m[2]}` : null;
+}
+
 /**
  * Go-live brief §8: "Visit CAD Institute". The address, opening hours and
  * facility photos come from dashboard → Settings, so nothing unconfirmed is
@@ -15,8 +22,14 @@ import { reveal } from "@/lib/reveal";
  */
 export async function VisitCad({ className = "pb-[var(--g-6xl)]" }: { className?: string }) {
   const { contact: c, facilityPhotos } = await getSiteSettings();
-  const mapSrc = c.address ? `https://www.google.com/maps?q=${encodeURIComponent(c.address)}&output=embed` : null;
-  const directions = c.mapUrl ?? (c.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}` : null);
+  // Map: the exact pin when the Google Maps link in Settings carries coordinates
+  // (".../@9.05,7.42,17z" or "?q=9.05,7.42"); otherwise the address, with
+  // "Nigeria" added so Google doesn't match similarly named places elsewhere.
+  const pin = coordinates(c.mapUrl);
+  const place = c.address ? (/nigeria/i.test(c.address) ? c.address : `${c.address}, Nigeria`) : null;
+  const query = pin ?? place;
+  const mapSrc = query ? `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${pin ? 17 : 15}&output=embed` : null;
+  const directions = c.mapUrl ?? (place ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}` : null);
 
   return (
     <section className={className} id="visit">

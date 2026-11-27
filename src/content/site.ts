@@ -13,10 +13,10 @@ export const site = {
   // Fallbacks only: the live contact details and social links are edited in
   // the dashboard (Settings) and read with getSiteSettings().
   contact: {
-    phone: null as string | null,
-    whatsapp: null as string | null, // international format without "+", e.g. 2348012345678
+    phone: "0707 927 6999" as string | null,
+    whatsapp: "2347079276999" as string | null, // international format without "+", e.g. 2348012345678
     email: null as string | null,
-    address: null as string | null,
+    address: "20 Aminu Dabo Avenue, Dabo Estate, Kafe District, Abuja FCT" as string | null,
     hours: null as string | null,
     mapUrl: null as string | null,
   },

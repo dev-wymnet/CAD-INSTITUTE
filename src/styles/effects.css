@@ -138,7 +138,7 @@
     height: 52px;
     margin-bottom: 10px;
     border-radius: var(--r-m);
-    background: rgb(45 212 191 / 0.1);
+    background: rgb(60 195 92 / 0.1);
     color: var(--c-accent);
   }
   .sgrid__icon svg {
@@ -504,7 +504,7 @@
     width: 46px;
     height: 46px;
     border-radius: var(--r-m);
-    background: rgb(45 212 191 / 0.1);
+    background: rgb(60 195 92 / 0.1);
     color: var(--c-accent);
   }
   .bento__icon svg {
